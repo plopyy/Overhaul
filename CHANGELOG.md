@@ -1,5 +1,9 @@
 ﻿# Changelog
 
+## 3.0.0 (in progress)
+
+- New 3.0 line: the magic system (staffs, spells, grimoire window and stand, mage sets, eitr dishes and food eitr) and the class window, moved from 2.4.
+
 ## 2.4.0 (in progress)
 
 - Magic and class systems moved to the 3.0 line: the new staffs, spells and grimoire window, the grimoire stand, the mystic and shadow mage sets, the eitr dishes and the eitr added to every food, and the class window are off in 2.4 (no setting turns them back on).
