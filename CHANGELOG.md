@@ -2,6 +2,7 @@
 
 ## 2.4.0 (in progress)
 
+- Far view (distant terrain, forest and its server tree sync, buildings, lights, sea, mountain shadows) and Overhaul weather (volumetric clouds, sky, light shafts, lightning, snow, puddles, fireflies) turned off: they cost frames without saving any. No setting turns them back on; the real optimisations stay on.
 - Magic and class systems moved to the 3.0 line: the new staffs, spells and grimoire window, the grimoire stand, the mystic and shadow mage sets, the eitr dishes and the eitr added to every food, and the class window are off in 2.4 (no setting turns them back on).
 - Compatible with Valheim 1.0.30: dungeon resets, visits and guardian rooms, the Jotun dash effect, the SQLite world save and the lean grass drawing no longer fail on the changed game code. (2.4.0.695)
 - Portal window: no longer stays greyed out and impossible to close when opened right after arriving through a portal (a loading screen shown after it took the focus); Escape always closes it. (2.4.0.664)

@@ -9,5 +9,10 @@ namespace Overhaul
         internal const bool Magic = false;
         // The class window and its key.
         internal const bool Classes = false;
+        // Graphics that add to the picture without saving work, off everywhere: the far view (terrain, forest and its
+        // server tree sync, buildings, lights, sea, shadows) and the Overhaul weather (volumetric clouds, sky, light
+        // shafts, lightning, snow, puddles, fireflies). Their settings rows stay inert. The real optimisations stay on.
+        internal const bool FarView = false;
+        internal const bool Weather = false;
     }
 }
