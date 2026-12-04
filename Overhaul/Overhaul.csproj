@@ -235,7 +235,7 @@
     </PropertyGroup>
     <MakeDir Directories="$(PackagesDirectory)" Condition="!Exists('$(PackagesDirectory)')" />
     <Copy SourceFiles="$(TargetPath)" DestinationFolder="$(PackagesDirectory)" SkipUnchangedFiles="true" />
-    <Copy SourceFiles="$(MSBuildProjectDirectory)\AlterItemStat.cfg" DestinationFolder="$(PackagesDirectory)" SkipUnchangedFiles="true" /><ItemGroup><LevelingDistribution Include="$(MSBuildProjectDirectory)\Distribution\**\*" /></ItemGroup><Copy SourceFiles="@(LevelingDistribution)" DestinationFiles="@(LevelingDistribution->'$(PackagesDirectory)\%(RecursiveDir)%(Filename)%(Extension)')" SkipUnchangedFiles="true" />
+    <Copy SourceFiles="$(MSBuildProjectDirectory)\AlterItemStat.cfg" DestinationFolder="$(PackagesDirectory)" SkipUnchangedFiles="true" /><PropertyGroup><FeaturesSource>$([System.IO.File]::ReadAllText('$(MSBuildProjectDirectory)\Features.cs'))</FeaturesSource></PropertyGroup><ItemGroup><LevelingDistribution Include="$(MSBuildProjectDirectory)\Distribution\**\*" /><LevelingDistribution Remove="$(MSBuildProjectDirectory)\Distribution\Spells.cfg;$(MSBuildProjectDirectory)\Distribution\FrozenRocks.cfg" Condition="!$(FeaturesSource.Contains('bool Magic = true'))" /><LevelingDistribution Remove="$(MSBuildProjectDirectory)\Distribution\ClassSkill.cfg" Condition="!$(FeaturesSource.Contains('bool Classes = true'))" /></ItemGroup><Copy SourceFiles="@(LevelingDistribution)" DestinationFiles="@(LevelingDistribution->'$(PackagesDirectory)\%(RecursiveDir)%(Filename)%(Extension)')" SkipUnchangedFiles="true" />
   </Target>
 
 <ItemGroup>
