@@ -2,6 +2,7 @@
 
 ## 2.4.0 (in progress)
 
+- New translations: German, Spanish, Russian, Simplified Chinese, Japanese and Korean for all of Overhaul's texts (game language picks them automatically). (2.4.0.701)
 - Raids and boss-key spawns are back on by default ([World] Raids / BossKeySpawns = true); false still turns them off.
 - Lightning Strike staff and Zeus's Wrath: back to the 2.3 behaviour (instant lightning on the aimed point, no thunder rumble); the aimed strike with its rumble belongs to the magic system (3.0).
 - The o_ console commands are only in builds for our own server (Features.DevCommands), not in public releases.
