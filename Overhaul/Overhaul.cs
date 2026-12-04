@@ -63,12 +63,12 @@ namespace Overhaul
             Dungeons.BossEncounter.Initialize();
             TarDrain.Initialize();
             DvergerCirclet.Initialize();
-            Magic.StaffModels.Initialize();
-            Magic.MageMysticSet.Initialize();
+            if (Features.Magic) Magic.StaffModels.Initialize();
+            if (Features.Magic) Magic.MageMysticSet.Initialize();
             Dyes.DyeItems.Initialize();
-            Magic.SpellSystem.Initialize();
-            Magic.EitrFoods.Initialize();
-            Magic.GrimoireStand.Initialize();
+            if (Features.Magic) Magic.SpellSystem.Initialize();
+            if (Features.Magic) Magic.EitrFoods.Initialize();
+            if (Features.Magic) Magic.GrimoireStand.Initialize();
             Utility.ShutdownTrace.Initialize();
             Effects.EffectConfig.Initialize();
             Effects.Resistances.Initialize();
@@ -77,7 +77,7 @@ namespace Overhaul
             Rarity.ItemRarity.Initialize();
             Rarity.EnchantTable.Initialize();
             Rarity.MythicVfx.Initialize();
-            Magic.SpellVfx.Initialize();
+            if (Features.Magic) Magic.SpellVfx.Initialize();
             Storage.FeedingTrough.Initialize();
             Storage.FrostShieldGenerator.Initialize();
             Storage.CharcoalKilnWoods.Initialize();
@@ -99,7 +99,7 @@ namespace Overhaul
         public void Update()
         {
             long start = Performance.PerfRecorder.Recording ? System.Diagnostics.Stopwatch.GetTimestamp() : 0;
-            XPortal.XPortal.Update(); if (Features.Classes) Leveling.ClassWindow.Tick(); Magic.GrimoireWindow.Tick(); Dyes.DyeWindow.Tick(); Transmog.TransmogWindow.Tick(); Visuals.FarView.TreeSync.Tick(); EquipmentAndQuickSlots.EquipmentAndQuickSlots.Update(); Effects.Dots.Tick(); Rarity.IceShards.Tick(); Rarity.RavenThief.Tick();
+            XPortal.XPortal.Update(); if (Features.Classes) Leveling.ClassWindow.Tick(); if (Features.Magic) Magic.GrimoireWindow.Tick(); Dyes.DyeWindow.Tick(); Transmog.TransmogWindow.Tick(); Visuals.FarView.TreeSync.Tick(); EquipmentAndQuickSlots.EquipmentAndQuickSlots.Update(); Effects.Dots.Tick(); Rarity.IceShards.Tick(); Rarity.RavenThief.Tick();
             if (start != 0) Performance.PerfProfile.AddRoot("Overhaul.Update", System.Diagnostics.Stopwatch.GetTimestamp() - start);
         }
 
@@ -131,17 +131,17 @@ namespace Overhaul
             Commands.AdminCommands.Clear();
             TarDrain.Shutdown();
             DvergerCirclet.Shutdown();
-            Magic.StaffModels.Shutdown();
-            Magic.MageMysticSet.Shutdown();
+            if (Features.Magic) Magic.StaffModels.Shutdown();
+            if (Features.Magic) Magic.MageMysticSet.Shutdown();
             Dyes.DyeItems.Shutdown();
             Dyes.DyeWindow.Clear();
             Transmog.TransmogWindow.Clear();
-            Magic.SpellSystem.Shutdown();
-            Magic.EitrFoods.Shutdown();
-            Magic.GrimoireStand.Shutdown();
+            if (Features.Magic) Magic.SpellSystem.Shutdown();
+            if (Features.Magic) Magic.EitrFoods.Shutdown();
+            if (Features.Magic) Magic.GrimoireStand.Shutdown();
             Rarity.EnchantTable.Shutdown();
             Rarity.MythicVfx.Shutdown();
-            Magic.SpellVfx.Shutdown();
+            if (Features.Magic) Magic.SpellVfx.Shutdown();
             Storage.FeedingTrough.Shutdown();
             Storage.FrostShieldGenerator.Shutdown();
             Storage.CharcoalKilnWoods.Shutdown();
@@ -167,6 +167,8 @@ namespace Overhaul
             foreach (var type in Assembly.GetExecutingAssembly().GetTypes())
                 if (type.Namespace != null && (type.Namespace == "Overhaul" || type.Namespace.StartsWith("Overhaul.")))
                 {
+                    // Magic stays off except the strike warnings, also used by the Lightning Strike mythic staff.
+                    if (!Features.Magic && type.Namespace == "Overhaul.Magic" && (type.DeclaringType ?? type) != typeof(Magic.Warnings)) continue;
                     if (!Features.Classes && (type.DeclaringType ?? type) == typeof(Leveling.ClassWindow)) continue;
                     // A patch that no longer fits the game (after a Valheim update) is reported and skipped; the others still apply.
                     try { _harmony.CreateClassProcessor(type).Patch(); }

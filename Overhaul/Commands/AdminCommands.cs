@@ -175,7 +175,7 @@ namespace Overhaul.Commands
                     if (args.Length != 2 || !int.TryParse(args.Args[1], out int level) || !Player.m_localPlayer) { args.Context.AddString("Usage : o_weaponlevel <1-100>"); return; }
                     args.Context.AddString(Rarity.WeaponLevels.SetLevel(Player.m_localPlayer, level));
                 }));
-            new Terminal.ConsoleCommand(Prefix + "spell",
+            if (Features.Magic) new Terminal.ConsoleCommand(Prefix + "spell",
                 "Test : lance un sort depuis le joueur : o_spell <sort> [full|vfx] (full par defaut : sort complet ; vfx : effets visuels seuls, sans degats ni effet) (admin serveur + devcommands).",
                 (Terminal.ConsoleEvent)(args =>
                 {

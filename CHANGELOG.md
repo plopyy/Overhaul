@@ -2,6 +2,7 @@
 
 ## 2.4.0 (in progress)
 
+- Magic and class systems moved to the 3.0 line: the new staffs, spells and grimoire window, the grimoire stand, the mystic and shadow mage sets, the eitr dishes and the eitr added to every food, and the class window are off in 2.4 (no setting turns them back on).
 - Compatible with Valheim 1.0.30: dungeon resets, visits and guardian rooms, the Jotun dash effect, the SQLite world save and the lean grass drawing no longer fail on the changed game code. (2.4.0.695)
 - Portal window: no longer stays greyed out and impossible to close when opened right after arriving through a portal (a loading screen shown after it took the focus); Escape always closes it. (2.4.0.664)
 - Dyes: pure black now stays really black and pure white really white (relief around dark dyes mostly downward, highlight roll-off raised); Bronze, Iron, Root, Wolf (with wolf cape) and Fenris sets dyeable.
