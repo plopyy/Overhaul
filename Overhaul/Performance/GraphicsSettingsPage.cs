@@ -72,8 +72,8 @@ namespace Overhaul.Performance
 
         // What is in effect: the general Optimisations switch off turns the far view and the weather off too.
         // With FarLands or WeatherOverhaul themselves installed, ours are off (OtherMods).
-        internal static Level FarViewInEffect => ClientPerf.All && !OtherMods.FarLands ? FarView : Level.Off;
-        internal static Level WeatherInEffect => ClientPerf.All && !OtherMods.WeatherOverhaul ? Weather : Level.Off;
+        internal static Level FarViewInEffect => Features.FarView && ClientPerf.All && !OtherMods.FarLands ? FarView : Level.Off;
+        internal static Level WeatherInEffect => Features.Weather && ClientPerf.All && !OtherMods.WeatherOverhaul ? Weather : Level.Off;
 
         internal static bool FarBuildings => Part("Overhaul_FarBuildings");
         internal static bool FarLights => Part("Overhaul_FarLights");

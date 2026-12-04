@@ -27,7 +27,7 @@ namespace Overhaul.Visuals
         internal static class TreeSync
         {
             // Lock: false = the far forest is the seed's placement only, the server sends nothing.
-            internal static bool Enabled = true;
+            internal static bool Enabled = Features.FarView;
             const string Rpc = "Overhaul_FarTrees";
             const float Match = 1.5f, NearCheckEvery = 10f, SendEvery = 1f, NewZonesEvery = 15f;
             const double BudgetMs = 2.0;
