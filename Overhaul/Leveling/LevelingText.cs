@@ -7,9 +7,12 @@ namespace Overhaul.Leveling
     internal static class LevelingText
     {
         private static readonly Dictionary<string,Dictionary<string,string>> Languages=new Dictionary<string,Dictionary<string,string>>();
+        // Languages shipped in Localisation (translations<code>.json).
+        static readonly string[] Shipped={"EN","FR","DE","ES","RU","ZH","JA","KO"};
         internal static string Get(string key)
         {
-            string lang=PlatformPrefs.GetString("language","English")=="French"?"FR":"EN";
+            string lang=Auga.TranslationLanguage.GetCode(PlatformPrefs.GetString("language","English"));
+            if(System.Array.IndexOf(Shipped,lang)<0)lang="EN";
             return Get(key,lang);
         }
         internal static string Get(string key,string language)
