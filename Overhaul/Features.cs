@@ -12,6 +12,8 @@ namespace Overhaul
         // Graphics that add to the picture without saving work, off everywhere: the far view (terrain, forest and its
         // server tree sync, buildings, lights, sea, shadows) and the Overhaul weather (volumetric clouds, sky, light
         // shafts, lightning, snow, puddles, fireflies). Their settings rows stay inert. The real optimisations stay on.
+        // The o_ console commands (admin tools and o_opti): only in builds for our own server, never in a public release.
+        internal const bool DevCommands = false;
         internal const bool FarView = false;
         internal const bool Weather = false;
     }

@@ -12,8 +12,8 @@ namespace Overhaul.AI
     //   Ordinary biome spawns are unchanged.
     internal static class WorldEvents
     {
-        static bool RaidsOn => Utility.OverhaulConfig.Raids?.Value ?? false;
-        static bool KeySpawnsOn => Utility.OverhaulConfig.BossKeySpawns?.Value ?? false;
+        static bool RaidsOn => Utility.OverhaulConfig.Raids?.Value ?? true;
+        static bool KeySpawnsOn => Utility.OverhaulConfig.BossKeySpawns?.Value ?? true;
 
         [HarmonyPatch(typeof(RandEventSystem), "HaveGlobalKeys")]
         static class NoRaids

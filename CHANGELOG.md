@@ -2,6 +2,10 @@
 
 ## 2.4.0 (in progress)
 
+- Raids and boss-key spawns are back on by default ([World] Raids / BossKeySpawns = true); false still turns them off.
+- Lightning Strike staff and Zeus's Wrath: back to the 2.3 behaviour (instant lightning on the aimed point, no thunder rumble); the aimed strike with its rumble belongs to the magic system (3.0).
+- The o_ console commands are only in builds for our own server (Features.DevCommands), not in public releases.
+- Settings > Overhaul: far view and weather rows removed from the Graphics sub-tab; class and grimoire shortcut rows hidden.
 - Far view (distant terrain, forest and its server tree sync, buildings, lights, sea, mountain shadows) and Overhaul weather (volumetric clouds, sky, light shafts, lightning, snow, puddles, fireflies) turned off: they cost frames without saving any. No setting turns them back on; the real optimisations stay on.
 - Magic and class systems moved to the 3.0 line: the new staffs, spells and grimoire window, the grimoire stand, the mystic and shadow mage sets, the eitr dishes and the eitr added to every food, and the class window are off in 2.4 (no setting turns them back on).
 - Compatible with Valheim 1.0.30: dungeon resets, visits and guardian rooms, the Jotun dash effect, the SQLite world save and the lean grass drawing no longer fail on the changed game code. (2.4.0.695)

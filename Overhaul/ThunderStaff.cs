@@ -12,6 +12,78 @@ namespace Overhaul
     {
         private const string LightningName = "staff_thunderblood_aoe";
 
+        // ---- 2.4 without the magic system (Features.Magic off): the 2.3 behaviour. The lightning falls at once where the
+        // player aims instead of after a flying projectile. The game still fires its projectiles (count and damage
+        // untouched); each one is traced from the camera through the crosshair - the first exactly on it, the others spread
+        // around it (in a fan with Fan Volley, else at random within the weapon's accuracy) - moved to the first surface met
+        // and hits there at once, so the game spawns its own lightning. With magic on, Magic/AimedStrike does it instead.
+        private const string ProjectileName = "staff_thunderblood_projectile";
+        // How far from the player the lightning can fall.
+        private const float MaxDistance = 30f;
+        // The line traced from the camera: MaxDistance plus the camera's distance to the player.
+        private static float reach = MaxDistance;
+
+        // Set while Zeus's Wrath drops its own bolts, which must hit where they are placed.
+        internal static bool Raining;
+
+        // The burst being fired: its attack (for the final projectile count) and the index of the next projectile.
+        private static Attack burst;
+        private static int index;
+
+        [HarmonyPatch(typeof(Attack), "FireProjectileBurst")]
+        private static class Burst
+        {
+            private static bool Prepare() => !Features.Magic;
+            private static void Prefix(Attack __instance) { burst = __instance; index = 0; }
+            private static void Finalizer() => burst = null;
+        }
+
+        [HarmonyPatch(typeof(Projectile), nameof(Projectile.Setup))]
+        private static class Instant
+        {
+            private static bool Prepare() => !Features.Magic;
+
+            // After the other Setup patches (explosive projectiles mark it there).
+            [HarmonyPriority(Priority.Last)]
+            private static void Postfix(Projectile __instance, Character owner, ItemDrop.ItemData item)
+            {
+                if (Raining || !owner || owner != Player.m_localPlayer || !__instance.name.StartsWith(ProjectileName, System.StringComparison.Ordinal)) return;
+                var camera = Utils.GetMainCamera();
+                if (!camera) return;
+                int count = burst != null ? Mathf.Max(1, burst.m_projectiles) : 1, i = index++;
+                Vector3 origin = camera.transform.position, direction = camera.transform.forward;
+                reach = MaxDistance + Vector3.Distance(origin, owner.transform.position);
+                if (Rarity.MythicEffects.Extra(item) > 0) direction = Rarity.MythicEffects.Turn(direction, Rarity.MythicEffects.Angle(i % count, count));
+                else if (i > 0 && burst != null)
+                {
+                    float spread = burst.m_projectileAccuracy;
+                    direction = Quaternion.Euler(Random.Range(-spread, spread), Random.Range(-spread, spread), 0) * direction;
+                }
+                if (!Trace(origin, direction, owner, out RaycastHit hit))
+                {
+                    // Nothing within reach: the lightning falls on the ground under the far end of the line.
+                    if (!Physics.Raycast(origin + direction * reach + Vector3.up * 50f, Vector3.down, out hit, 500f, Projectile.s_rayMaskSolids)) return;
+                }
+                __instance.transform.position = hit.point;
+                __instance.OnHit(hit.collider, hit.point, false, hit.normal);
+            }
+
+            // First surface along the line, the shooter left out.
+            private static bool Trace(Vector3 start, Vector3 direction, Character owner, out RaycastHit first)
+            {
+                first = default;
+                float best = float.MaxValue;
+                foreach (var hit in Physics.RaycastAll(start, direction, reach, Projectile.s_rayMaskSolids, QueryTriggerInteraction.Ignore))
+                {
+                    if (hit.distance >= best) continue;
+                    var target = Projectile.FindHitObject(hit.collider);
+                    if (target && target == owner.gameObject) continue;
+                    best = hit.distance; first = hit;
+                }
+                return best < float.MaxValue;
+            }
+        }
+
         // Blue-white lightning: every red, orange or pink colour of the lightning prefab (lights, particle start colours,
         // colour over life and speed, trails, line renderers, materials) is turned cyan,
         // keeping its brightness and transparency. Materials are copied, as they may be shared with other effects.
