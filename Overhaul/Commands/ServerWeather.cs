@@ -23,7 +23,7 @@ namespace Overhaul.Commands
             bool host = sender == ZRoutedRpc.instance.m_id;
             ZNetPeer peer = host ? null : ZNet.instance.GetPeer(sender);
             who = host ? "the host" : peer?.m_playerName ?? sender.ToString();
-            return host ? AdminCommandAccess.LocalEnabled : peer != null && AdminCommands.Authorized(peer.m_rpc);
+            return !Features.DevCommands ? false : host ? AdminCommandAccess.LocalEnabled : peer != null && AdminCommands.Authorized(peer.m_rpc);
         }
 
         private static void OnRequest(long sender, string environment)

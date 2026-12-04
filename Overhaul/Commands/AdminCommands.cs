@@ -39,6 +39,8 @@ namespace Overhaul.Commands
             // Opening the terminal is independent of permission to run admin commands.
             // The session flag survives Console.Awake and native settings reloads.
             Console.SetConsoleEnabledForThisSession();
+            // The o_ commands exist only in builds for our own server (Features.DevCommands).
+            if (!Features.DevCommands) return;
             new Terminal.ConsoleCommand(Prefix+"exp",
                 "Ajoute ou retire de l'EXP Overhaul : o_exp <montant signe> [nom exact du joueur connecte] (admin serveur + devcommands).",
                 (Terminal.ConsoleEvent)(args=>
@@ -179,7 +181,7 @@ namespace Overhaul.Commands
         }
 
         internal static bool Authorized(ZRpc rpc)
-            => IsAdministrator(rpc) && AdminCommandAccess.Enabled(rpc);
+            => Features.DevCommands && IsAdministrator(rpc) && AdminCommandAccess.Enabled(rpc);
 
         internal static bool IsAdministrator(ZRpc rpc)
         {

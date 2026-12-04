@@ -11,5 +11,7 @@ namespace Overhaul
         internal const bool Classes = false;
         // Catalyst slots on armour and shields, rarity and enchantments on trinkets and accessories.
         internal const bool FullGear = false;
+        // The o_ console commands: only in builds for our own server, never in a public release.
+        internal const bool DevCommands = false;
     }
 }

@@ -2,6 +2,9 @@
 
 ## 2.3.2 (in progress)
 
+### Changed
+- The o_ console commands are no longer in public releases.
+
 ### Fixed
 - Compatible with Valheim 1.0.30: dungeon resets, visits and guardian rooms, the Jotun dash effect and the SQLite world save no longer fail on the renamed game methods.
 
