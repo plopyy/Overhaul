@@ -46,7 +46,7 @@ namespace Overhaul
 			OverhaulConfig.Bind(base.Config);
             AlterItemStat.Initialize();
             Leveling.LevelingConfig.Initialize();
-            Leveling.ClassSkillConfig.Initialize();
+            if (Features.Classes) Leveling.ClassSkillConfig.Initialize();
             Leveling.ClassSkills.Initialize();
             AI.MobBehaviorConfig.Initialize();
             AugaUnity.ComplexTooltip.FoodDuration = Leveling.NutritionDuration.Preview;
