@@ -167,7 +167,7 @@ namespace Overhaul
             foreach (var type in Assembly.GetExecutingAssembly().GetTypes())
                 if (type.Namespace != null && (type.Namespace == "Overhaul" || type.Namespace.StartsWith("Overhaul.")))
                 {
-                    // Magic stays off except the strike warnings, also used by the Lightning Strike mythic staff.
+                    // Magic stays off except the strike warnings (registered RPC, played by nothing while magic is off).
                     if (!Features.Magic && type.Namespace == "Overhaul.Magic" && (type.DeclaringType ?? type) != typeof(Magic.Warnings)) continue;
                     if (!Features.Classes && (type.DeclaringType ?? type) == typeof(Leveling.ClassWindow)) continue;
                     // A patch that no longer fits the game (after a Valheim update) is reported and skipped; the others still apply.

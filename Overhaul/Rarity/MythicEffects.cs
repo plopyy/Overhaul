@@ -201,7 +201,8 @@ namespace Overhaul.Rarity
                 if (moment > elapsed) { yield return new WaitForSeconds(moment - elapsed); elapsed = moment; }
                 if (!owner || owner.IsDead()) yield break;
                 Vector2 offset = UnityEngine.Random.insideUnitCircle * RainRadius;
-                owner.StartCoroutine(RumbledBolt(owner, center + new Vector3(offset.x, 0, offset.y), hit));
+                if (Features.Magic) owner.StartCoroutine(RumbledBolt(owner, center + new Vector3(offset.x, 0, offset.y), hit));
+                else ClassicBolt(owner, center + new Vector3(offset.x, 0, offset.y), hit);
             }
         }
 
@@ -214,10 +215,26 @@ namespace Overhaul.Rarity
             if (owner && !owner.IsDead()) Bolt(owner, point, hit);
         }
 
+        // 2.4 without the magic system: the 2.3 bolt, the staff's projectile set off on the ground under point at once.
+        private static void ClassicBolt(Player owner, Vector3 point, HitData hit)
+        {
+            var prefab = ZNetScene.instance ? ZNetScene.instance.GetPrefab("staff_thunderblood_projectile") : null;
+            if (!prefab || !Physics.Raycast(point + Vector3.up * 40f, Vector3.down, out RaycastHit ground, 100f, Projectile.s_rayMaskSolids)) return;
+            var bolt = UnityEngine.Object.Instantiate(prefab, ground.point, Quaternion.identity).GetComponent<Projectile>();
+            if (!bolt) return;
+            ThunderStaff.Raining = true;
+            try { bolt.Setup(owner, Vector3.down, 0f, hit.Clone(), null, null); }
+            finally { ThunderStaff.Raining = false; }
+            RainStrike = true;
+            try { bolt.OnHit(ground.collider, ground.point, false, ground.normal); }
+            finally { RainStrike = false; }
+        }
+
         // One bolt of the Lightning Strike staff falling on the ground under point, its area dealing hit's damage (also used by
         // the hard antler catalyst).
         internal static void Bolt(Player owner, Vector3 point, HitData hit)
         {
+            if (!Features.Magic) { ClassicBolt(owner, point, hit); return; }
             // The staff's lightning itself, no projectile: its areas deal the bolt's damage (StaffMagic).
             var prefab = ZNetScene.instance ? ZNetScene.instance.GetPrefab("staff_thunderblood_aoe") : null;
             if (!prefab || !Physics.Raycast(point + Vector3.up * 40f, Vector3.down, out RaycastHit ground, 100f, Projectile.s_rayMaskSolids)) return;
