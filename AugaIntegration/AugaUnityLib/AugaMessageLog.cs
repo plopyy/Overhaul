@@ -125,7 +125,7 @@ namespace AugaUnity
 
         public void AddNativeMessage(string message)
         {
-            AddLog(new SimpleLogData(LogType.NewItem, DateTime.Now, message));
+            AddLog(new SimpleLogData(LogType.NewItem, DateTime.Now, Localization.instance != null ? Localization.instance.Localize(message) : message));
         }
 
         public void OnDestroy() { if (instance == this) instance = null; }
