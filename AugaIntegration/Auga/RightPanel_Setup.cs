@@ -37,7 +37,7 @@ namespace Auga
                 // their inactive backing objects; no native component may reference destroyed UI.
                 old.gameObject.SetActive(false);
                 gui.m_crafting = (RectTransform)right;
-                gui.m_playerName = right.Find("DefaultContent/TitleContainer/PlayerPanelTitle").GetComponent<TMP_Text>();
+                // m_playerName stays on the inactive native panel: the character tab title is "Statistics", not the player name.
                 gui.m_pvp = right.Find("TabContent/TabContent_PVP/Dummy/PVPToggle").GetComponent<Toggle>();
                 gui.m_recipeElementPrefab = panel.RecipeItemPrefab;
                 gui.m_recipeListRoot = panel.RecipeList;

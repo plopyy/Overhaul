@@ -16,6 +16,8 @@ namespace Overhaul.Effects
         internal static void Initialize() => CharacterSheet.Provider = Build;
 
         static string L(string key) => Localization.instance.Localize("$" + key);
+        // The "unburdened" passive sets the limit to float.MaxValue: RoundToInt would overflow to int.MinValue.
+        static string CarryText(float limit) => limit >= int.MaxValue ? "∞" : Mathf.RoundToInt(limit).ToString();
 
         static List<CharacterSheet.Section> Build()
         {
@@ -82,7 +84,7 @@ namespace Overhaul.Effects
             Multiplier(resources, eitrCost, NameOf("EitrCost", "overhaul_sheet_eitr_cost"), false);
 
             var other = Section(sections, "overhaul_sheet_other");
-            other.Lines.Add(new CharacterSheet.Line { Label = L("overhaul_sheet_carry"), Value = Mathf.RoundToInt(player.GetMaxCarryWeight()).ToString(), Sign = 0 });
+            other.Lines.Add(new CharacterSheet.Line { Label = L("overhaul_sheet_carry"), Value = CarryText(player.GetMaxCarryWeight()), Sign = 0 });
             float speed = 1; seman.ApplyStatusEffectSpeedMods(ref speed, player.transform.forward);
             Multiplier(other, speed * (1 - player.GetEquipmentMovementModifier()), NameOf("MoveSpeed", "overhaul_sheet_move_speed"), true);
             float noise = 1; seman.ModifyNoise(1, ref noise);

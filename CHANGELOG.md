@@ -2,6 +2,7 @@
 
 ## 2.4.0 (in progress)
 
+- Character sheet: max carry weight shows ∞ with the Unburdened passive instead of -2147483648. (2.4.0.705)
 - Message log tab: game messages (new pieces, etc.) are shown translated instead of raw $ codes. (2.4.0.704)
 - Progression tab (right panel): no more stutter while it is open; it no longer searches its whole window and rebuilds every text and tooltip four times a second. (2.4.0.703)
 - Package: ClassSkill.cfg, Spells.cfg and FrozenRocks.cfg no longer shipped or created while the class and magic systems are off. (2.4.0.702)
