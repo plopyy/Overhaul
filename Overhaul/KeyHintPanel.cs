@@ -38,6 +38,25 @@ namespace Overhaul
             }
         }
 
+        // With the build menu open, the game swaps the building hints for the menu's own and the box lost its building rows
+        // and options window: the building hints (kept invisible, the box mirrors them) stay active in that case too.
+        [HarmonyPatch(typeof(KeyHints), nameof(KeyHints.DisableAllExcept))]
+        private static class KeepBuildHintsInMenu
+        {
+            // Same list as the game, the building hints excepted; set only when needed, as a SetActive(false) then true in
+            // the same frame would rebuild their layout each frame.
+            private static bool Prefix(KeyHints __instance, GameObject selected)
+            {
+                if (!selected || selected != __instance.m_buildUIHints || !__instance.m_buildHints || !__instance.GetComponent<KeyHintPanel>()) return true;
+                foreach (var root in new[] { __instance.m_combatHints, __instance.m_inventoryHints, __instance.m_inventoryWithContainerHints,
+                             __instance.m_fishingHints, __instance.m_barberHints, __instance.m_radialHints })
+                    if (root && root.activeSelf) root.SetActive(false);
+                if (!__instance.m_buildHints.activeSelf) __instance.m_buildHints.SetActive(true);
+                if (!selected.activeSelf) selected.SetActive(true);
+                return false;
+            }
+        }
+
         // ZInput key names change when bindings are saved.
         [HarmonyPatch(typeof(ZInput), nameof(ZInput.Save))]
         private static class BindingsChanged
