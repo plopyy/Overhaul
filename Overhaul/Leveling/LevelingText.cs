@@ -11,7 +11,7 @@ namespace Overhaul.Leveling
         static readonly string[] Shipped={"EN","FR","DE","ES","RU","ZH","JA","KO"};
         internal static string Get(string key)
         {
-            string lang=Auga.TranslationLanguage.GetCode(PlatformPrefs.GetString("language","English"));
+            string lang=Auga.TranslationLanguage.Current??(Auga.TranslationLanguage.Current=Auga.TranslationLanguage.GetCode(PlatformPrefs.GetString("language","English")));
             if(System.Array.IndexOf(Shipped,lang)<0)lang="EN";
             return Get(key,lang);
         }

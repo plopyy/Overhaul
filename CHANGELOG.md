@@ -6,7 +6,7 @@
 
 ## 2.4.0 (in progress)
 
-- Progression tab: the remaining stutter is gone (the game language was looked up through every known culture about a hundred times per refresh). (2.4.0.707)
+- Progression tab: the remaining stutter is gone (the game language was looked up through every known culture about a hundred times per refresh; it is now set once when the game loads its translations). (2.4.0.707, 2.4.0.708)
 - Build menu open: the key hints box keeps the building shortcuts and the building options window (checkerboard floors). (2.4.0.707)
 - Character tab: titled "Statistics" instead of the player name, with its own tab rune (it shared the Progression tab's). (2.4.0.706)
 - Dye and transmog buttons beside the equipment panel: bigger and set a little further into the frame, clear of the slots. (2.4.0.706)

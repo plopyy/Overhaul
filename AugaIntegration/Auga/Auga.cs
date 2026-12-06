@@ -430,7 +430,7 @@ namespace Auga
             localization = localization ?? Localization.instance;
             language = language ?? localization.GetSelectedLanguage();
             var translations = new Dictionary<string, object>();
-            var code = TranslationLanguage.GetCode(language);
+            var code = TranslationLanguage.Current = TranslationLanguage.GetCode(language);
             // English also supplies missing keys in partial community translations.
             foreach (var filename in (code == "EN" ? new[] { "translationsEN.json" } : new[] { "translationsEN.json", "translations" + code + ".json" }))
             {
