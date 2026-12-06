@@ -27,20 +27,46 @@ namespace Overhaul.Leveling
         private void OnDisable(){draft=null;chosen=null;}
         private string chosen;
         private float nextRefresh;
+        private readonly Dictionary<string,Transform> nodes=new Dictionary<string,Transform>();
+        private readonly Dictionary<string,UiLabel> labels=new Dictionary<string,UiLabel>();
+        private readonly Dictionary<string,Button> buttons=new Dictionary<string,Button>();
+        private readonly Dictionary<UITooltip,string> tooltipCache=new Dictionary<UITooltip,string>();
+        private readonly Dictionary<string,int> trial=new Dictionary<string,int>();
         private Transform FindUi(string path)
         {
-            var direct=transform.Find(path);if(direct)return direct;
-            int split=path.LastIndexOf('/');var parent=transform.Find(path.Substring(0,split));
-            return parent.GetComponentsInChildren<Transform>(true).First(t=>t.name==path.Substring(split+1));
+            if(nodes.TryGetValue(path,out var cached) && cached)return cached;
+            var direct=transform.Find(path);
+            if(!direct)
+            {
+                int split=path.LastIndexOf('/');var parent=transform.Find(path.Substring(0,split));string name=path.Substring(split+1);
+                direct=parent.GetComponentsInChildren<Transform>(true).First(t=>t.name==name);
+            }
+            nodes[path]=direct;return direct;
         }
         private sealed class UiLabel
         {
-            internal Transform Node;
-            public string text {get=>Node.GetComponent<Text>()?Node.GetComponent<Text>().text:Node.GetComponent<TMPro.TMP_Text>().text;
-                set{var legacy=Node.GetComponent<Text>();if(legacy)legacy.text=value;else Node.GetComponent<TMPro.TMP_Text>().text=value;}}
+            internal Text Legacy;internal TMPro.TMP_Text Tmp;
+            public string text {get=>Legacy?Legacy.text:Tmp.text;
+                set{if(Legacy){if(Legacy.text!=value)Legacy.text=value;}else if(Tmp.text!=value)Tmp.text=value;}}
         }
-        private UiLabel Label(string path)=>new UiLabel{Node=FindUi(path)};
-        private Button Button(string path)=>transform.Find(path).GetComponent<Button>();
+        private UiLabel Label(string path)
+        {
+            if(labels.TryGetValue(path,out var label) && (label.Legacy||label.Tmp))return label;
+            var node=FindUi(path);label=new UiLabel{Legacy=node.GetComponent<Text>()};
+            if(!label.Legacy)label.Tmp=node.GetComponent<TMPro.TMP_Text>();
+            labels[path]=label;return label;
+        }
+        private Button Button(string path)
+        {
+            if(buttons.TryGetValue(path,out var button) && button)return button;
+            return buttons[path]=FindUi(path).GetComponent<Button>();
+        }
+        private void SetTooltip(UITooltip tooltip,string topic,string text)
+        {
+            string key=topic+""+text;
+            if(tooltipCache.TryGetValue(tooltip,out var last) && last==key)return;
+            tooltipCache[tooltip]=key;tooltip.Set(topic,text,(RectTransform)transform,Vector2.zero);
+        }
         private string T(string id)=>LevelingText.Get(id);
         internal static bool Visible=>Current && Current.gameObject.activeInHierarchy;
         internal static void RefreshCurrent(){if(Visible)Current.Refresh(false);}
@@ -95,14 +121,16 @@ namespace Overhaul.Leveling
         private void Refresh(bool discard)
         {
             if(state==null)return;
-            bool allocationChanged=committedSnapshot==null || committedSnapshot.Count!=state.Data.AllocatedStats.Count || committedSnapshot.Any(p=>!state.Data.AllocatedStats.TryGetValue(p.Key,out int rank)||rank!=p.Value);
+            bool allocationChanged=committedSnapshot==null || committedSnapshot.Count!=state.Data.AllocatedStats.Count;
+            if(!allocationChanged)foreach(var p in committedSnapshot)if(!state.Data.AllocatedStats.TryGetValue(p.Key,out int rank)||rank!=p.Value){allocationChanged=true;break;}
             if(discard || draft==null || allocationChanged || !LevelingSystem.ValidAllocation(draft,LevelingSystem.Budget(state.Level)))draft=new Dictionary<string,int>(state.Data.AllocatedStats);
-            committedSnapshot=new Dictionary<string,int>(state.Data.AllocatedStats);
+            if(allocationChanged)committedSnapshot=new Dictionary<string,int>(state.Data.AllocatedStats);
             Label("Progression/Summary/LevelCaption").text=T("overhaul_level");Label("Progression/Summary/Level").text=state.Level.ToString();
             Label("Progression/Summary/XP").text=state.Level>=LevelingConfig.Current.MaxLevel?T("max_level"):state.CurrentExperience.ToString("N0")+" / "+LevelingSystem.GetExperienceToNextLevel(state.Level).ToString("N0")+" EXP";
-            var fill=(RectTransform)transform.Find("Progression/Summary/Bar/Fill");
+            var fill=(RectTransform)FindUi("Progression/Summary/Bar/Fill");
             float ratio=state.Level>=LevelingConfig.Current.MaxLevel?1:(float)((double)state.CurrentExperience/LevelingSystem.GetExperienceToNextLevel(state.Level));
-            fill.SetSizeWithCurrentAnchors(RectTransform.Axis.Horizontal,((RectTransform)fill.parent).rect.width*ratio);
+            float width=((RectTransform)fill.parent).rect.width*ratio;
+            if(Mathf.Abs(fill.rect.width-width)>.01f)fill.SetSizeWithCurrentAnchors(RectTransform.Axis.Horizontal,width);
             int free=LevelingSystem.Budget(state.Level)-draft.Values.Sum();
             Label("Progression/Summary/Points").text=free+"\n"+T("available");
             Label("Progression/Summary/Help").text=T("allocation_help").Replace("\n\n"," ");
@@ -113,9 +141,9 @@ namespace Overhaul.Leveling
                 Label(path+"/Name").text=T("short_"+id);
                 Label(path+"/Rank").text=(rank==old?old.ToString():old+" → "+rank)+" / "+LevelingConfig.Current.Stats[id].MaxRank;
                 Label(path+"/Bonus").text=(id=="carry" || id.StartsWith("element_"))?"+"+(rank*LevelingConfig.Current.Stats[id].PerPoint).ToString("0.#"):"+"+(100*rank*LevelingConfig.Current.Stats[id].PerPoint).ToString("0.#")+" %";
-                transform.Find(path).GetComponent<UITooltip>().Set(T("stat_"+id),string.Format(T("stat_tooltip"),T("effect_"+id),FormatStat(id,LevelingConfig.Current.Stats[id].PerPoint),FormatStat(id,rank*LevelingConfig.Current.Stats[id].PerPoint),LevelingConfig.Current.Stats[id].MaxRank),(RectTransform)transform,Vector2.zero);
+                SetTooltip(FindUi(path).GetComponent<UITooltip>(),T("stat_"+id),string.Format(T("stat_tooltip"),T("effect_"+id),FormatStat(id,LevelingConfig.Current.Stats[id].PerPoint),FormatStat(id,rank*LevelingConfig.Current.Stats[id].PerPoint),LevelingConfig.Current.Stats[id].MaxRank));
                 Button(path+"/Minus").interactable=state.Ready && rank>old;
-                var trial=new Dictionary<string,int>(draft);trial[id]=rank+1;
+                trial.Clear();foreach(var p in draft)trial[p.Key]=p.Value;trial[id]=rank+1;
                 Button(path+"/Plus").interactable=state.Ready && LevelingSystem.ValidAllocation(trial,LevelingSystem.Budget(state.Level));
             }
             Label("Footer/Status").text=!state.Ready?T("sync"):state.InCombat?T("combat_lock"):T("pending");
@@ -130,7 +158,7 @@ namespace Overhaul.Leveling
                 Label("Passives/"+id+"/Name").text=(state.Data.Passive==id?"● ":chosen==id?"○ ":"")+T("passive_"+id);
                 string passiveTip=id=="vitality"?string.Format(T("passive_tip_"+id),LevelingConfig.Current.VitalityHealth,LevelingConfig.Current.VitalityRegen):T("passive_tip_"+id);
                 Label("Passives/"+id+"/Description").text=(id=="vitality"?string.Format(T("passive_card_"+id),LevelingConfig.Current.VitalityHealth,LevelingConfig.Current.VitalityRegen):T("passive_card_"+id));
-                Button("Passives/"+id).GetComponent<UITooltip>().Set(T("passive_"+id),passiveTip,(RectTransform)transform,Vector2.zero);
+                SetTooltip(Button("Passives/"+id).GetComponent<UITooltip>(),T("passive_"+id),passiveTip);
                 Button("Passives/"+id).interactable=state.Ready && !state.InCombat && remaining==0 && state.Level>=LevelingConfig.Current.PassiveLevel;
             }
             Label("Passives/Confirm/Text").text=T("short_choose");
