@@ -23,7 +23,7 @@ namespace Overhaul.Endgame
         internal const string Normal = "Overhaul_TreasureGoblin", Mythic = "Overhaul_TreasureGoblinMythic";
         // Off while the look is being tested: the goblins stay idle (the vanish timer only starts once they flee).
         internal const bool Flees = true;
-        internal const float SpawnChance = .5f, VanishDelay = 30f, FleeDistance = 20f, RunSpeed = 8.5f;
+        internal const float SpawnChance = .005f, VanishDelay = 30f, FleeDistance = 20f, RunSpeed = 8.5f;
         const string GoneKey = "overhaul_tg_gone", VanishRpc = "Overhaul_TreasureGoblinVanish", GobletRpc = "Overhaul_TreasureGoblinGoblet", HitLaughRpc = "Overhaul_TreasureGoblinHitLaugh";
         // Goblet throw: at a player within 8 m, every 10 s at most; the goblet leaves the hand at the release and is back 1.2 s later.
         internal const string Goblet = "Overhaul_TreasureGoblet";
