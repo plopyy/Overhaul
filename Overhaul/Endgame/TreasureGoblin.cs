@@ -21,6 +21,8 @@ namespace Overhaul.Endgame
     internal static class TreasureGoblin
     {
         internal const string Normal = "Overhaul_TreasureGoblin", Mythic = "Overhaul_TreasureGoblinMythic";
+        // Off while the look is being tested: the goblins stay idle (the vanish timer only starts once they flee).
+        internal const bool Flees = false;
         internal const float SpawnChance = .005f, VanishDelay = 30f, FleeDistance = 20f, RunSpeed = 8.5f;
         const string GoneKey = "overhaul_tg_gone", VanishRpc = "Overhaul_TreasureGoblinVanish";
         static AssetBundle bundle;
@@ -85,7 +87,9 @@ namespace Overhaul.Endgame
             var shader = oldSkin && oldSkin.sharedMaterial ? oldSkin.sharedMaterial.shader : null;
             var oldChildren = visual.Cast<Transform>().ToList();
             var copy = Object.Instantiate(look);
-            foreach (var child in copy.transform.Cast<Transform>().ToList()) child.SetParent(visual, false);
+            // The model's root transform (unit scale and axis of the FBX) is kept by moving its children in world space.
+            copy.transform.SetParent(visual, false);
+            foreach (var child in copy.transform.Cast<Transform>().ToList()) child.SetParent(visual, true);
             Object.DestroyImmediate(copy);
             animator.avatar = avatar;
             // Old bone -> human bone -> new bone; anything else of the old model -> the visual root.
@@ -185,7 +189,7 @@ namespace Overhaul.Endgame
                 var zdo = view.GetZDO();
                 var player = Player.GetClosestPlayer(transform.position, FleeDistance);
                 bool fleeing = zdo.GetFloat(GoneKey, 0) > 0;
-                if (player && !fleeing) { zdo.Set(GoneKey, (float)ZNet.instance.GetTimeSeconds() + VanishDelay); fleeing = true; }
+                if (player && !fleeing && Flees) { zdo.Set(GoneKey, (float)ZNet.instance.GetTimeSeconds() + VanishDelay); fleeing = true; }
                 if (!fleeing) { ai.StopMoving(); return; }
                 var from = player ? player.transform.position : (Player.GetClosestPlayer(transform.position, 80f)?.transform.position ?? transform.position - transform.forward);
                 ai.Flee(dt, from);
