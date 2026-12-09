@@ -1,4 +1,4 @@
-{
+﻿{
   "overhaul_sheet_title": "Statistiken",
   "overhaul_sheet_offense": "Angriff",
   "overhaul_sheet_defense": "Verteidigung",
@@ -1105,6 +1105,7 @@
   "overhaul_enchanttable_desc": "Ein alter Altar voller Runen, Karten und Knochen, erhellt von ewigen Kerzen. Hier wird verzaubert.",
   "overhaul_enchant_tab_modify": "Ändern",
   "overhaul_enchant_tab_catalysts": "Katalysatoren",
+  "overhaul_enchant_tab_powder": "Staub",
   "overhaul_enchant_item": "Ausrüstung",
   "overhaul_enchant_trophy": "Trophäe",
   "overhaul_enchant_chances": "Verzauberungschancen",

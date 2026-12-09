@@ -1,4 +1,4 @@
-{
+﻿{
   "overhaul_sheet_title": "Statistics",
   "overhaul_sheet_offense": "Offense",
   "overhaul_sheet_defense": "Defense",
@@ -3001,6 +3001,7 @@
   "overhaul_enchanttable_desc": "An old altar covered with runes, maps and bones, lit by eternal candles. Enchanting will be done here.",
   "overhaul_enchant_tab_modify": "Modify",
   "overhaul_enchant_tab_catalysts": "Catalysts",
+  "overhaul_enchant_tab_powder": "Powder",
   "overhaul_enchant_item": "Equipment",
   "overhaul_enchant_trophy": "Trophy",
   "overhaul_enchant_chances": "Enchanting odds",

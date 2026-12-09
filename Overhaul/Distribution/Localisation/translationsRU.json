@@ -1,4 +1,4 @@
-{
+﻿{
   "overhaul_sheet_title": "Характеристики",
   "overhaul_sheet_offense": "Атака",
   "overhaul_sheet_defense": "Защита",
@@ -1105,6 +1105,7 @@
   "overhaul_enchanttable_desc": "Старый алтарь, покрытый рунами, картами и костями, освещённый вечными свечами. Здесь будут зачаровывать.",
   "overhaul_enchant_tab_modify": "Изменить",
   "overhaul_enchant_tab_catalysts": "Катализаторы",
+  "overhaul_enchant_tab_powder": "Пыль",
   "overhaul_enchant_item": "Снаряжение",
   "overhaul_enchant_trophy": "Трофей",
   "overhaul_enchant_chances": "Шансы зачарования",

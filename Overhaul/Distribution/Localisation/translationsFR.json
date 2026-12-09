@@ -1,4 +1,4 @@
-{
+﻿{
   "overhaul_sheet_title": "Statistiques",
   "overhaul_sheet_offense": "Attaque",
   "overhaul_sheet_defense": "Défense",
@@ -3104,6 +3104,7 @@
   "overhaul_enchanttable_desc": "Un vieil autel couvert de runes, de cartes et d’ossements, éclairé par des bougies éternelles. C’est ici qu’on enchantera.",
   "overhaul_enchant_tab_modify": "Modifier",
   "overhaul_enchant_tab_catalysts": "Catalyseurs",
+  "overhaul_enchant_tab_powder": "Poussière",
   "overhaul_enchant_item": "Équipement",
   "overhaul_enchant_trophy": "Trophée",
   "overhaul_enchant_chances": "Chances d’enchantement",

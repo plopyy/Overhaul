@@ -1,4 +1,4 @@
-{
+﻿{
   "overhaul_sheet_title": "ステータス",
   "overhaul_sheet_offense": "攻撃",
   "overhaul_sheet_defense": "防御",
@@ -1105,6 +1105,7 @@
   "overhaul_enchanttable_desc": "ルーン、地図、骨に覆われた古い祭壇。永遠のろうそくに照らされている。ここでエンチャントを行う。",
   "overhaul_enchant_tab_modify": "変更",
   "overhaul_enchant_tab_catalysts": "触媒",
+  "overhaul_enchant_tab_powder": "粉",
   "overhaul_enchant_item": "装備",
   "overhaul_enchant_trophy": "トロフィー",
   "overhaul_enchant_chances": "エンチャントの確率",

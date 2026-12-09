@@ -1,4 +1,4 @@
-{
+﻿{
   "overhaul_sheet_title": "Estadísticas",
   "overhaul_sheet_offense": "Ataque",
   "overhaul_sheet_defense": "Defensa",
@@ -1105,6 +1105,7 @@
   "overhaul_enchanttable_desc": "Un viejo altar cubierto de runas, mapas y huesos, iluminado por velas eternas. Aquí se encantará.",
   "overhaul_enchant_tab_modify": "Modificar",
   "overhaul_enchant_tab_catalysts": "Catalizadores",
+  "overhaul_enchant_tab_powder": "Polvo",
   "overhaul_enchant_item": "Equipo",
   "overhaul_enchant_trophy": "Trofeo",
   "overhaul_enchant_chances": "Probabilidades de encantamiento",

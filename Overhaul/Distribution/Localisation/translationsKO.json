@@ -1,4 +1,4 @@
-{
+﻿{
   "overhaul_sheet_title": "능력치",
   "overhaul_sheet_offense": "공격",
   "overhaul_sheet_defense": "방어",
@@ -1105,6 +1105,7 @@
   "overhaul_enchanttable_desc": "룬, 지도, 뼈로 뒤덮이고 영원한 촛불이 밝히는 오래된 제단. 이곳에서 마법을 부여한다.",
   "overhaul_enchant_tab_modify": "변경",
   "overhaul_enchant_tab_catalysts": "촉매",
+  "overhaul_enchant_tab_powder": "가루",
   "overhaul_enchant_item": "장비",
   "overhaul_enchant_trophy": "트로피",
   "overhaul_enchant_chances": "마법 부여 확률",
