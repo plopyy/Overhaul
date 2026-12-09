@@ -1592,5 +1592,10 @@
   "overhaul_wallet_take_all": "모두 꺼내기",
   "overhaul_wallet_deposit_all": "모두 넣기",
   "overhaul_treasuregoblin": "보물 고블린",
-  "overhaul_treasuregoblin_mythic": "신화 보물 고블린"
+  "overhaul_treasuregoblin_mythic": "신화 보물 고블린",
+  "overhaul_threat_start": "위협이 깨어난다!",
+  "overhaul_threat_wave": "웨이브 $1 / $2",
+  "overhaul_threat_final": "위협의 용사가 나타난다!",
+  "overhaul_threat_cleared": "위협을 물리쳤다!",
+  "overhaul_threat_failed": "위협이 사라진다..."
 }

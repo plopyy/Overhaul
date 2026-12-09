@@ -1592,5 +1592,10 @@
   "overhaul_wallet_take_all": "全部取出",
   "overhaul_wallet_deposit_all": "全部存入",
   "overhaul_treasuregoblin": "宝藏哥布林",
-  "overhaul_treasuregoblin_mythic": "神话宝藏哥布林"
+  "overhaul_treasuregoblin_mythic": "神话宝藏哥布林",
+  "overhaul_threat_start": "威胁苏醒了！",
+  "overhaul_threat_wave": "第 $1 / $2 波",
+  "overhaul_threat_final": "威胁的勇士降临！",
+  "overhaul_threat_cleared": "威胁已被击退！",
+  "overhaul_threat_failed": "威胁消散了……"
 }

@@ -1592,5 +1592,10 @@
   "overhaul_wallet_take_all": "Alles nehmen",
   "overhaul_wallet_deposit_all": "Alles einzahlen",
   "overhaul_treasuregoblin": "Schatzgoblin",
-  "overhaul_treasuregoblin_mythic": "Mythischer Schatzgoblin"
+  "overhaul_treasuregoblin_mythic": "Mythischer Schatzgoblin",
+  "overhaul_threat_start": "Die Bedrohung erwacht!",
+  "overhaul_threat_wave": "Welle $1 / $2",
+  "overhaul_threat_final": "Der Champion der Bedrohung naht!",
+  "overhaul_threat_cleared": "Bedrohung abgewehrt!",
+  "overhaul_threat_failed": "Die Bedrohung verblasst..."
 }

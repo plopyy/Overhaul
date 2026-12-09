@@ -1592,5 +1592,10 @@
   "overhaul_wallet_take_all": "Sacar todo",
   "overhaul_wallet_deposit_all": "Depositar todo",
   "overhaul_treasuregoblin": "Duende del tesoro",
-  "overhaul_treasuregoblin_mythic": "Duende del tesoro mítico"
+  "overhaul_treasuregoblin_mythic": "Duende del tesoro mítico",
+  "overhaul_threat_start": "¡La amenaza despierta!",
+  "overhaul_threat_wave": "Oleada $1 / $2",
+  "overhaul_threat_final": "¡Llega el campeón de la amenaza!",
+  "overhaul_threat_cleared": "¡Amenaza repelida!",
+  "overhaul_threat_failed": "La amenaza se desvanece..."
 }

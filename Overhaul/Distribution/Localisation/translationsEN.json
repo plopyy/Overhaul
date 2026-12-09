@@ -3488,5 +3488,10 @@
   "overhaul_wallet_take_all": "Take all",
   "overhaul_wallet_deposit_all": "Deposit all",
   "overhaul_treasuregoblin": "Treasure goblin",
-  "overhaul_treasuregoblin_mythic": "Mythic treasure goblin"
+  "overhaul_treasuregoblin_mythic": "Mythic treasure goblin",
+  "overhaul_threat_start": "The threat awakens!",
+  "overhaul_threat_wave": "Wave $1 / $2",
+  "overhaul_threat_final": "The threat's champion arrives!",
+  "overhaul_threat_cleared": "Threat repelled!",
+  "overhaul_threat_failed": "The threat fades away..."
 }
