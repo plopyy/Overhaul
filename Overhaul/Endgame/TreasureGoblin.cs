@@ -62,7 +62,9 @@ namespace Overhaul.Endgame
             foreach (var t in new Type[] { typeof(CharacterDrop), typeof(Tameable), typeof(Procreation) })
             { var c = prefab.GetComponent(t); if (c) Object.DestroyImmediate(c); }
             var ai = prefab.GetComponent<MonsterAI>();
-            if (ai) { ai.m_despawnInDay = false; ai.m_eventCreature = false; ai.m_enableHuntPlayer = false; ai.m_attackPlayerObjects = false; }
+            if (ai) { ai.m_despawnInDay = false; ai.m_eventCreature = false; ai.m_enableHuntPlayer = false; ai.m_attackPlayerObjects = false;
+                  // Only its own laughs: the goblin's idle laughs (played higher, random pitch), alert and wake-up sounds removed.
+                  ai.m_idleSound = new EffectList(); ai.m_alertedEffects = new EffectList(); ai.m_wakeupEffects = new EffectList(); ai.m_sleepEffects = new EffectList(); }
             if (mythic) prefab.transform.localScale = Vector3.one * 1.5f;
             Dress(prefab, look, avatar, mythic);
             prefab.AddComponent<Brain>();
