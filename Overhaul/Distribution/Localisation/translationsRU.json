@@ -1580,5 +1580,7 @@
   "overhaul_transmog_applied": "Вид применён",
   "overhaul_transmog_removed": "Вид убран",
   "overhaul_transmog_equipped": "надето",
-  "overhaul_transmog_changed": "изменено"
+  "overhaul_transmog_changed": "изменено",
+  "overhaul_treasuregoblin": "Гоблин-казначей",
+  "overhaul_treasuregoblin_mythic": "Мифический гоблин-казначей"
 }

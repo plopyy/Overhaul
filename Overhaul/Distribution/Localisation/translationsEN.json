@@ -3476,5 +3476,7 @@
   "overhaul_transmog_applied": "Appearance applied",
   "overhaul_transmog_removed": "Appearance removed",
   "overhaul_transmog_equipped": "equipped",
-  "overhaul_transmog_changed": "changed"
+  "overhaul_transmog_changed": "changed",
+  "overhaul_treasuregoblin": "Treasure goblin",
+  "overhaul_treasuregoblin_mythic": "Mythic treasure goblin"
 }

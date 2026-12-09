@@ -169,6 +169,16 @@ namespace Overhaul.Commands
                     ServerTime.Request(hours * 60 + minutes);
                     args.Context.AddString("Overhaul : " + hours.ToString("00") + ":" + minutes.ToString("00") + " demande au serveur pour tous les joueurs.");
                 }));
+            new Terminal.ConsoleCommand(Prefix + "goblin",
+                "Fait apparaitre un gobelin au tresor devant soi : o_goblin [mythic] (admin serveur + devcommands).",
+                (Terminal.ConsoleEvent)(args =>
+                {
+                    if (!AdminCommandAccess.LocalEnabled) { args.Context.AddString("Overhaul : administrateur et devcommands actifs requis."); return; }
+                    var player = Player.m_localPlayer; if (!player) return;
+                    bool mythic = args.Length > 1 && args.Args[1].StartsWith("m", System.StringComparison.OrdinalIgnoreCase);
+                    var go = Endgame.TreasureGoblin.Spawn(player.transform.position + player.transform.forward * 6f + Vector3.up, mythic);
+                    args.Context.AddString(go ? "Overhaul : gobelin au tresor" + (mythic ? " mythique" : "") + " apparu." : "Overhaul : prefab du gobelin introuvable.");
+                }));
             new Terminal.ConsoleCommand(Prefix + "weaponlevel",
                 "Met l'arme en main au niveau donne : o_weaponlevel <1-100> (admin serveur + devcommands).",
                 (Terminal.ConsoleEvent)(args =>

@@ -183,6 +183,7 @@
     <Compile Include="Utility\EmbeddedAssets.cs" /><Compile Include="Utility\ConfigSections.cs" />
     <Compile Include="Utility\WeaponReworkEffects.cs" />
     <Compile Include="AI\*.cs" />
+    <Compile Include="Endgame\*.cs" />
   </ItemGroup>
   <ItemGroup>
     <Reference Include="assembly_guiutils_publicized"><HintPath>..\..\..\Libs\assembly_guiutils_publicized.dll</HintPath><Private>False</Private></Reference><Reference Include="Newtonsoft.Json"><HintPath>..\..\..\Libs\Newtonsoft.Json.dll</HintPath><Private>False</Private></Reference><Reference Include="System"><HintPath>..\..\..\Libs\System.dll</HintPath><Private>False</Private></Reference>
@@ -212,6 +213,7 @@
     <EmbeddedResource Include="Assets\overhaul_magemystic"><LogicalName>Overhaul.Assets.overhaul_magemystic</LogicalName></EmbeddedResource>
     <EmbeddedResource Include="Assets\overhaul_shadowmage"><LogicalName>Overhaul.Assets.overhaul_shadowmage</LogicalName></EmbeddedResource>
     <EmbeddedResource Include="Assets\overhaul_grimoirestand"><LogicalName>Overhaul.Assets.overhaul_grimoirestand</LogicalName></EmbeddedResource>
+    <EmbeddedResource Include="Assets\overhaul_treasuregoblin"><LogicalName>Overhaul.Assets.overhaul_treasuregoblin</LogicalName></EmbeddedResource>
     <EmbeddedResource Include="Assets\overhaul_enchanttable"><LogicalName>Overhaul.Assets.overhaul_enchanttable</LogicalName></EmbeddedResource>
     <EmbeddedResource Include="Assets\overhaul_gems"><LogicalName>Overhaul.Assets.overhaul_gems</LogicalName></EmbeddedResource>
     <EmbeddedResource Include="Assets\overhaul_mysticpowder"><LogicalName>Overhaul.Assets.overhaul_mysticpowder</LogicalName></EmbeddedResource>

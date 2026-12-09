@@ -2,6 +2,7 @@
 
 ## 2.4.0 (in progress)
 
+- New creature, the treasure goblin: a rare goblin with a sack of loot and a golden aura (about 1 natural spawn in 200), standing still until a player comes near, then running away; it vanishes with a laugh 30 s after it starts fleeing (each hit restarts the 30 s). It never attacks and drops a pile of coins in small stacks plus a few valuables of the biome. A bigger mythic version wears a sky blue, white and pink aura. (2.4.0.709)
 - Progression tab: the remaining stutter is gone (the game language was looked up through every known culture about a hundred times per refresh; it is now set once when the game loads its translations). (2.4.0.707, 2.4.0.708)
 - Build menu open: the key hints box keeps the building shortcuts and the building options window (checkerboard floors). (2.4.0.707)
 - Character tab: titled "Statistics" instead of the player name, with its own tab rune (it shared the Progression tab's). (2.4.0.706)

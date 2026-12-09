@@ -1580,5 +1580,7 @@
   "overhaul_transmog_applied": "Aussehen angewendet",
   "overhaul_transmog_removed": "Aussehen entfernt",
   "overhaul_transmog_equipped": "ausgerüstet",
-  "overhaul_transmog_changed": "geändert"
+  "overhaul_transmog_changed": "geändert",
+  "overhaul_treasuregoblin": "Schatzgoblin",
+  "overhaul_treasuregoblin_mythic": "Mythischer Schatzgoblin"
 }

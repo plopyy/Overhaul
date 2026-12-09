@@ -1580,5 +1580,7 @@
   "overhaul_transmog_applied": "外观已应用",
   "overhaul_transmog_removed": "外观已移除",
   "overhaul_transmog_equipped": "已装备",
-  "overhaul_transmog_changed": "已更改"
+  "overhaul_transmog_changed": "已更改",
+  "overhaul_treasuregoblin": "宝藏哥布林",
+  "overhaul_treasuregoblin_mythic": "神话宝藏哥布林"
 }
