@@ -364,22 +364,58 @@ namespace Overhaul.Endgame
             }
         }
 
-        // Natural spawns: 0.5 % of ground mobs become a treasure goblin (not raids, flyers or swimmers, never in water).
+        // Natural spawns: 0.5 % of ground creatures (monsters and animals) become a treasure goblin, from the world spawner,
+        // the spawning roots/stones (SpawnArea) and the fixed creature spawners of locations. Never raids, flyers, bosses or deep water.
+        static bool Eligible(GameObject prefab)
+        {
+            var c = prefab ? prefab.GetComponent<Character>() : null;
+            return c && !c.m_flying && !c.IsBoss() && !c.GetComponent<Brain>() && prefab.GetComponent<BaseAI>();
+        }
+        static GameObject Roll(GameObject prefab, Vector3? at)
+        {
+            if (UnityEngine.Random.value >= SpawnChance || !Eligible(prefab)) return null;
+            if (at.HasValue && ZoneSystem.instance && at.Value.y < ZoneSystem.instance.m_waterLevel - 1f) return null;
+            return ZNetScene.instance ? ZNetScene.instance.GetPrefab(Normal) : null;
+        }
+
         [HarmonyPatch(typeof(SpawnSystem), "Spawn")]
         private static class NaturalSpawn
         {
             private static void Prefix(SpawnSystem.SpawnData critter, Vector3 spawnPoint, bool eventSpawner, out GameObject __state)
             {
                 __state = null;
-                if (eventSpawner || critter == null || !critter.m_prefab || UnityEngine.Random.value >= SpawnChance) return;
-                var c = critter.m_prefab.GetComponent<Character>();
-                if (!c || c.m_flying || c.IsBoss() || !critter.m_prefab.GetComponent<MonsterAI>()) return;
-                if (ZoneSystem.instance && spawnPoint.y < ZoneSystem.instance.m_waterLevel + .5f) return;
-                var goblin = ZNetScene.instance ? ZNetScene.instance.GetPrefab(Normal) : null; if (!goblin) return;
+                if (eventSpawner || critter == null) return;
+                var goblin = Roll(critter.m_prefab, spawnPoint); if (!goblin) return;
                 __state = critter.m_prefab; critter.m_prefab = goblin;
             }
             private static void Postfix(SpawnSystem.SpawnData critter, GameObject __state) { if (__state) critter.m_prefab = __state; }
             private static Exception Finalizer(SpawnSystem.SpawnData critter, GameObject __state, Exception __exception) { if (__state && critter != null) critter.m_prefab = __state; return __exception; }
+        }
+
+        // Spawning roots / stones: the chosen entry is swapped for a copy holding the goblin (levels kept), the list is untouched.
+        [HarmonyPatch(typeof(SpawnArea), "SelectWeightedPrefab")]
+        private static class AreaSpawn
+        {
+            private static void Postfix(ref SpawnArea.SpawnData __result)
+            {
+                if (__result == null) return;
+                var goblin = Roll(__result.m_prefab, null); if (!goblin) return;
+                __result = new SpawnArea.SpawnData { m_prefab = goblin, m_weight = __result.m_weight, m_minLevel = __result.m_minLevel, m_maxLevel = __result.m_maxLevel };
+            }
+        }
+
+        // Fixed creature spawners (camps, dungeons, ruins): one spawn swapped, the spawner keeps its own creature afterwards.
+        [HarmonyPatch(typeof(CreatureSpawner), "Spawn")]
+        private static class FixedSpawn
+        {
+            private static void Prefix(CreatureSpawner __instance, out GameObject __state)
+            {
+                __state = null;
+                var goblin = Roll(__instance.m_creaturePrefab, __instance.transform.position); if (!goblin) return;
+                __state = __instance.m_creaturePrefab; __instance.m_creaturePrefab = goblin;
+            }
+            private static void Postfix(CreatureSpawner __instance, GameObject __state) { if (__state) __instance.m_creaturePrefab = __state; }
+            private static Exception Finalizer(CreatureSpawner __instance, GameObject __state, Exception __exception) { if (__state) __instance.m_creaturePrefab = __state; return __exception; }
         }
     }
 }
