@@ -1597,5 +1597,6 @@
   "overhaul_threat_wave": "ウェーブ $1 / $2",
   "overhaul_threat_final": "脅威の勇者が現れた！",
   "overhaul_threat_cleared": "脅威を退けた！",
-  "overhaul_threat_failed": "脅威は消え去った…"
+  "overhaul_threat_failed": "脅威は消え去った…",
+  "overhaul_threat": "脅威"
 }

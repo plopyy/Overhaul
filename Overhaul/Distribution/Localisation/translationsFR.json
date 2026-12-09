@@ -3596,5 +3596,6 @@
   "overhaul_threat_wave": "Vague $1 / $2",
   "overhaul_threat_final": "Le champion de la menace arrive !",
   "overhaul_threat_cleared": "Menace repoussée !",
-  "overhaul_threat_failed": "La menace se dissipe..."
+  "overhaul_threat_failed": "La menace se dissipe...",
+  "overhaul_threat": "Menace"
 }

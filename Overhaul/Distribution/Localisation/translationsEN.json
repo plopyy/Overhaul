@@ -3493,5 +3493,6 @@
   "overhaul_threat_wave": "Wave $1 / $2",
   "overhaul_threat_final": "The threat's champion arrives!",
   "overhaul_threat_cleared": "Threat repelled!",
-  "overhaul_threat_failed": "The threat fades away..."
+  "overhaul_threat_failed": "The threat fades away...",
+  "overhaul_threat": "Threat"
 }

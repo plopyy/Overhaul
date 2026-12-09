@@ -1597,5 +1597,6 @@
   "overhaul_threat_wave": "Oleada $1 / $2",
   "overhaul_threat_final": "¡Llega el campeón de la amenaza!",
   "overhaul_threat_cleared": "¡Amenaza repelida!",
-  "overhaul_threat_failed": "La amenaza se desvanece..."
+  "overhaul_threat_failed": "La amenaza se desvanece...",
+  "overhaul_threat": "Amenaza"
 }

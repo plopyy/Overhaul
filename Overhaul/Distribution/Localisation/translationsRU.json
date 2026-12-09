@@ -1597,5 +1597,6 @@
   "overhaul_threat_wave": "Волна $1 / $2",
   "overhaul_threat_final": "Появляется чемпион угрозы!",
   "overhaul_threat_cleared": "Угроза отражена!",
-  "overhaul_threat_failed": "Угроза рассеивается..."
+  "overhaul_threat_failed": "Угроза рассеивается...",
+  "overhaul_threat": "Угроза"
 }
