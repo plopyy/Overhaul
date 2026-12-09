@@ -3579,5 +3579,7 @@
   "overhaul_transmog_applied": "Apparence appliquée",
   "overhaul_transmog_removed": "Apparence retirée",
   "overhaul_transmog_equipped": "équipé",
-  "overhaul_transmog_changed": "modifié"
+  "overhaul_transmog_changed": "modifié",
+  "overhaul_treasuregoblin": "Gobelin au trésor",
+  "overhaul_treasuregoblin_mythic": "Gobelin au trésor mythique"
 }

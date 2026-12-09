@@ -1580,5 +1580,7 @@
   "overhaul_transmog_applied": "Apariencia aplicada",
   "overhaul_transmog_removed": "Apariencia quitada",
   "overhaul_transmog_equipped": "equipado",
-  "overhaul_transmog_changed": "cambiado"
+  "overhaul_transmog_changed": "cambiado",
+  "overhaul_treasuregoblin": "Duende del tesoro",
+  "overhaul_treasuregoblin_mythic": "Duende del tesoro mítico"
 }

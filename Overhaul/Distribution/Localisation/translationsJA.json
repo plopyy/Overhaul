@@ -1580,5 +1580,7 @@
   "overhaul_transmog_applied": "外見を適用しました",
   "overhaul_transmog_removed": "外見を解除しました",
   "overhaul_transmog_equipped": "装備中",
-  "overhaul_transmog_changed": "変更済み"
+  "overhaul_transmog_changed": "変更済み",
+  "overhaul_treasuregoblin": "宝ゴブリン",
+  "overhaul_treasuregoblin_mythic": "神話の宝ゴブリン"
 }

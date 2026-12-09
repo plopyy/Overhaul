@@ -1580,5 +1580,7 @@
   "overhaul_transmog_applied": "외형 적용됨",
   "overhaul_transmog_removed": "외형 제거됨",
   "overhaul_transmog_equipped": "장착됨",
-  "overhaul_transmog_changed": "변경됨"
+  "overhaul_transmog_changed": "변경됨",
+  "overhaul_treasuregoblin": "보물 고블린",
+  "overhaul_treasuregoblin_mythic": "신화 보물 고블린"
 }
