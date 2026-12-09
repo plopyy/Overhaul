@@ -350,6 +350,16 @@ namespace Overhaul.Endgame
             }
         }
 
+        // Only players matter to the goblin: other monsters, animals and tamed creatures never see it as an enemy (and vice versa).
+        [HarmonyPatch(typeof(BaseAI), nameof(BaseAI.IsEnemy), typeof(Character), typeof(Character))]
+        private static class Ignored
+        {
+            private static void Postfix(Character a, Character b, ref bool __result)
+            {
+                if (__result && (Is(a) && !b.IsPlayer() || Is(b) && !a.IsPlayer())) __result = false;
+            }
+        }
+
         // Natural spawns: 0.5 % of ground mobs become a treasure goblin (not raids, flyers or swimmers, never in water).
         [HarmonyPatch(typeof(SpawnSystem), "Spawn")]
         private static class NaturalSpawn
