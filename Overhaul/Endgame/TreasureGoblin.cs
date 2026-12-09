@@ -27,7 +27,7 @@ namespace Overhaul.Endgame
         const string GoneKey = "overhaul_tg_gone", VanishRpc = "Overhaul_TreasureGoblinVanish", GobletRpc = "Overhaul_TreasureGoblinGoblet", HitLaughRpc = "Overhaul_TreasureGoblinHitLaugh";
         // Goblet throw: at a player within 8 m, every 10 s at most; the goblet leaves the hand at the release and is back 1.2 s later.
         internal const string Goblet = "Overhaul_TreasureGoblet";
-        internal const float ThrowRange = 8f, ThrowCooldown = 10f, ThrowRelease = .55f, GobletBack = 1.2f, ThrowSpeed = 22f;
+        internal const float ThrowRelease = .55f, GobletBack = 1.2f, ThrowSpeed = 22f;
         static string throwTrigger = "";
         static AssetBundle bundle;
         internal static AudioClip[] Laughs = new AudioClip[0];
@@ -166,7 +166,7 @@ namespace Overhaul.Endgame
         // Behaviour on every machine: presence laughs (all), the escape and the vanish timer (owner).
         internal sealed class Brain : MonoBehaviour
         {
-            Character character; ZNetView view; AudioSource audio; float nextLaugh, nextCheck, nextThrow, throwing; bool vanishing; Player target;
+            Character character; ZNetView view; AudioSource audio; float nextLaugh, nextCheck, throwing; bool vanishing; Player target;
             void Awake()
             {
                 character = GetComponent<Character>(); view = GetComponent<ZNetView>();
@@ -264,20 +264,23 @@ namespace Overhaul.Endgame
             {
                 if (vanishing) { ai.StopMoving(); return; }
                 var zdo = view.GetZDO();
-                // Throwing: stands still facing its target until the goblet is gone.
+                // Throwing: stands still facing its target only until the goblet leaves the hand.
                 if (Time.time < throwing) { ai.StopMoving(); Face(target); return; }
-                var near = Player.GetClosestPlayer(transform.position, ThrowRange);
-                if (near && !near.IsDead() && Time.time >= nextThrow && !string.IsNullOrEmpty(throwTrigger) && Clear(near))
-                {
-                    target = near; nextThrow = Time.time + ThrowCooldown; throwing = Time.time + ThrowRelease + .35f;
-                    ai.StopMoving(); Face(target);
-                    character.GetZAnim()?.SetTrigger(throwTrigger);
-                    Invoke(nameof(Release), ThrowRelease);
-                    return;
-                }
                 var player = Player.GetClosestPlayer(transform.position, FleeDistance);
                 bool fleeing = zdo.GetFloat(GoneKey, 0) > 0;
-                if (player && !fleeing && Flees) { zdo.Set(GoneKey, (float)ZNet.instance.GetTimeSeconds() + VanishDelay); fleeing = true; }
+                if (player && !fleeing && Flees)
+                {
+                    // First reaction on detection: one goblet throw if the line is clear, then flee at once.
+                    zdo.Set(GoneKey, (float)ZNet.instance.GetTimeSeconds() + VanishDelay); fleeing = true;
+                    if (!player.IsDead() && !string.IsNullOrEmpty(throwTrigger) && Clear(player))
+                    {
+                        target = player; throwing = Time.time + ThrowRelease;
+                        ai.StopMoving(); Face(target);
+                        character.GetZAnim()?.SetTrigger(throwTrigger);
+                        Invoke(nameof(Release), ThrowRelease);
+                        return;
+                    }
+                }
                 if (!fleeing) { ai.StopMoving(); return; }
                 var from = player ? player.transform.position : (Player.GetClosestPlayer(transform.position, 80f)?.transform.position ?? transform.position - transform.forward);
                 if (!ai.IsAlerted()) ai.SetAlerted(true);  // native Flee only runs when alerted
