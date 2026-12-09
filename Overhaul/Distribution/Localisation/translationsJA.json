@@ -1592,5 +1592,11 @@
   "overhaul_wallet_take_all": "すべて取る",
   "overhaul_wallet_deposit_all": "すべて預ける",
   "overhaul_treasuregoblin": "宝ゴブリン",
-  "overhaul_treasuregoblin_mythic": "神話の宝ゴブリン"
+  "overhaul_treasuregoblin_mythic": "神話の宝ゴブリン",
+  "overhaul_threat_start": "脅威が目覚めた！",
+  "overhaul_threat_wave": "ウェーブ $1 / $2",
+  "overhaul_threat_final": "脅威の勇者が現れた！",
+  "overhaul_threat_cleared": "脅威を退けた！",
+  "overhaul_threat_failed": "脅威は消え去った…",
+  "overhaul_threat": "脅威"
 }

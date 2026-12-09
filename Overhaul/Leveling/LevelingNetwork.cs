@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Linq;
 using HarmonyLib;
@@ -151,6 +151,9 @@ namespace Overhaul.Leveling
             bool includeLocal=local && ids.Contains(local.GetZDOID()) && Vector3.Distance(local.transform.position,victim.GetPosition())<=LevelingConfig.Current.RewardRange;
             int count=targets.Count+(includeLocal?1:0);if(count==0)return;
             Rewarded.Add(victimId);
+            var threatened=targets.Select(p=>new KeyValuePair<long,Vector3>(p.m_uid,world.GetZDO(p.m_characterID).GetPosition())).ToList();
+            if(includeLocal)threatened.Add(new KeyValuePair<long,Vector3>(ZNet.GetUID(),local.transform.position));
+            Endgame.Threat.OnKill(prefab.name,threatened);
             long each=reward/count, remainder=reward%count;
             foreach(var peer in targets.OrderBy(p=>p.m_uid))
             {
