@@ -22,7 +22,7 @@ namespace Overhaul.Endgame
     {
         internal const string Normal = "Overhaul_TreasureGoblin", Mythic = "Overhaul_TreasureGoblinMythic";
         // Off while the look is being tested: the goblins stay idle (the vanish timer only starts once they flee).
-        internal const bool Flees = false;
+        internal const bool Flees = true;
         internal const float SpawnChance = .005f, VanishDelay = 30f, FleeDistance = 20f, RunSpeed = 8.5f;
         const string GoneKey = "overhaul_tg_gone", VanishRpc = "Overhaul_TreasureGoblinVanish", GobletRpc = "Overhaul_TreasureGoblinGoblet", HitLaughRpc = "Overhaul_TreasureGoblinHitLaugh";
         // Goblet throw: at a player within 8 m, every 10 s at most; the goblet leaves the hand at the release and is back 1.2 s later.
@@ -280,6 +280,7 @@ namespace Overhaul.Endgame
                 if (player && !fleeing && Flees) { zdo.Set(GoneKey, (float)ZNet.instance.GetTimeSeconds() + VanishDelay); fleeing = true; }
                 if (!fleeing) { ai.StopMoving(); return; }
                 var from = player ? player.transform.position : (Player.GetClosestPlayer(transform.position, 80f)?.transform.position ?? transform.position - transform.forward);
+                if (!ai.IsAlerted()) ai.SetAlerted(true);  // native Flee only runs when alerted
                 ai.Flee(dt, from);
             }
             internal void Hit() { if (view && view.IsOwner() && view.GetZDO().GetFloat(GoneKey, 0) > 0) view.GetZDO().Set(GoneKey, (float)ZNet.instance.GetTimeSeconds() + VanishDelay); }
