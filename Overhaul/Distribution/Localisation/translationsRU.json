@@ -1581,6 +1581,7 @@
   "overhaul_transmog_removed": "Вид убран",
   "overhaul_transmog_equipped": "надето",
   "overhaul_transmog_changed": "изменено",
+  "overhaul_wallet_withdraw_hint": "Нажмите, чтобы снять в виде предметов",
   "overhaul_treasuregoblin": "Гоблин-казначей",
   "overhaul_treasuregoblin_mythic": "Мифический гоблин-казначей"
 }

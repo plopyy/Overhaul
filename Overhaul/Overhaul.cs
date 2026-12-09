@@ -77,6 +77,7 @@ namespace Overhaul
             Rarity.ItemRarity.Initialize();
             Rarity.EnchantTable.Initialize();
             Endgame.TreasureGoblin.Initialize();
+            Currency.WalletStrip.Initialize();
             Rarity.MythicVfx.Initialize();
             if (Features.Magic) Magic.SpellVfx.Initialize();
             Storage.FeedingTrough.Initialize();
@@ -136,6 +137,7 @@ namespace Overhaul
             if (Features.Magic) Magic.MageMysticSet.Shutdown();
             Dyes.DyeItems.Shutdown();
             Endgame.TreasureGoblin.Shutdown();
+            Currency.WalletStrip.Shutdown();
             Dyes.DyeWindow.Clear();
             Transmog.TransmogWindow.Clear();
             if (Features.Magic) Magic.SpellSystem.Shutdown();

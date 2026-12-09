@@ -3477,6 +3477,7 @@
   "overhaul_transmog_removed": "Appearance removed",
   "overhaul_transmog_equipped": "equipped",
   "overhaul_transmog_changed": "changed",
+  "overhaul_wallet_withdraw_hint": "Click to withdraw as items",
   "overhaul_treasuregoblin": "Treasure goblin",
   "overhaul_treasuregoblin_mythic": "Mythic treasure goblin"
 }

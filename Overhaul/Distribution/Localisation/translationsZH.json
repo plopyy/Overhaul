@@ -1581,6 +1581,7 @@
   "overhaul_transmog_removed": "外观已移除",
   "overhaul_transmog_equipped": "已装备",
   "overhaul_transmog_changed": "已更改",
+  "overhaul_wallet_withdraw_hint": "点击以物品形式取出",
   "overhaul_treasuregoblin": "宝藏哥布林",
   "overhaul_treasuregoblin_mythic": "神话宝藏哥布林"
 }

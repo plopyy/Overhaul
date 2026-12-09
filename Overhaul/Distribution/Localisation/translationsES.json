@@ -1581,6 +1581,7 @@
   "overhaul_transmog_removed": "Apariencia quitada",
   "overhaul_transmog_equipped": "equipado",
   "overhaul_transmog_changed": "cambiado",
+  "overhaul_wallet_withdraw_hint": "Haz clic para retirar como objetos",
   "overhaul_treasuregoblin": "Duende del tesoro",
   "overhaul_treasuregoblin_mythic": "Duende del tesoro mítico"
 }

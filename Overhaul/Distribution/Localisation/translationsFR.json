@@ -3580,6 +3580,7 @@
   "overhaul_transmog_removed": "Apparence retirée",
   "overhaul_transmog_equipped": "équipé",
   "overhaul_transmog_changed": "modifié",
+  "overhaul_wallet_withdraw_hint": "Cliquez pour retirer en objets",
   "overhaul_treasuregoblin": "Gobelin au trésor",
   "overhaul_treasuregoblin_mythic": "Gobelin au trésor mythique"
 }

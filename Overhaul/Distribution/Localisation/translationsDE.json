@@ -1581,6 +1581,7 @@
   "overhaul_transmog_removed": "Aussehen entfernt",
   "overhaul_transmog_equipped": "ausgerüstet",
   "overhaul_transmog_changed": "geändert",
+  "overhaul_wallet_withdraw_hint": "Klicken, um als Gegenstände abzuheben",
   "overhaul_treasuregoblin": "Schatzgoblin",
   "overhaul_treasuregoblin_mythic": "Mythischer Schatzgoblin"
 }
