@@ -1,4 +1,4 @@
-{
+﻿{
   "overhaul_sheet_title": "Statistiken",
   "overhaul_sheet_offense": "Angriff",
   "overhaul_sheet_defense": "Verteidigung",
@@ -1105,6 +1105,7 @@
   "overhaul_enchanttable_desc": "Ein alter Altar voller Runen, Karten und Knochen, erhellt von ewigen Kerzen. Hier wird verzaubert.",
   "overhaul_enchant_tab_modify": "Ändern",
   "overhaul_enchant_tab_catalysts": "Katalysatoren",
+  "overhaul_enchant_tab_powder": "Staub",
   "overhaul_enchant_item": "Ausrüstung",
   "overhaul_enchant_trophy": "Trophäe",
   "overhaul_enchant_chances": "Verzauberungschancen",
@@ -1581,6 +1582,15 @@
   "overhaul_transmog_removed": "Aussehen entfernt",
   "overhaul_transmog_equipped": "ausgerüstet",
   "overhaul_transmog_changed": "geändert",
+  "overhaul_wallet_withdraw_hint": "Klicken, um als Gegenstände abzuheben",
+  "overhaul_treasure_chest": "Schatztruhe",
+  "overhaul_wallet_on_you": "Bei dir",
+  "overhaul_wallet_in_chest": "Truhe",
+  "overhaul_wallet_amount": "Menge",
+  "overhaul_wallet_amount_all": "Alles",
+  "overhaul_wallet_locked": "Nur der Besitzer kann einzahlen oder abheben",
+  "overhaul_wallet_take_all": "Alles nehmen",
+  "overhaul_wallet_deposit_all": "Alles einzahlen",
   "overhaul_treasuregoblin": "Schatzgoblin",
   "overhaul_treasuregoblin_mythic": "Mythischer Schatzgoblin"
 }

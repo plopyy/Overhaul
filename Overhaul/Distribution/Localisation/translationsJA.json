@@ -1,4 +1,4 @@
-{
+﻿{
   "overhaul_sheet_title": "ステータス",
   "overhaul_sheet_offense": "攻撃",
   "overhaul_sheet_defense": "防御",
@@ -1105,6 +1105,7 @@
   "overhaul_enchanttable_desc": "ルーン、地図、骨に覆われた古い祭壇。永遠のろうそくに照らされている。ここでエンチャントを行う。",
   "overhaul_enchant_tab_modify": "変更",
   "overhaul_enchant_tab_catalysts": "触媒",
+  "overhaul_enchant_tab_powder": "粉",
   "overhaul_enchant_item": "装備",
   "overhaul_enchant_trophy": "トロフィー",
   "overhaul_enchant_chances": "エンチャントの確率",
@@ -1581,6 +1582,15 @@
   "overhaul_transmog_removed": "外見を解除しました",
   "overhaul_transmog_equipped": "装備中",
   "overhaul_transmog_changed": "変更済み",
+  "overhaul_wallet_withdraw_hint": "クリックしてアイテムとして引き出す",
+  "overhaul_treasure_chest": "宝箱",
+  "overhaul_wallet_on_you": "所持",
+  "overhaul_wallet_in_chest": "宝箱",
+  "overhaul_wallet_amount": "数量",
+  "overhaul_wallet_amount_all": "すべて",
+  "overhaul_wallet_locked": "所有者のみが預け入れ・引き出しできます",
+  "overhaul_wallet_take_all": "すべて取る",
+  "overhaul_wallet_deposit_all": "すべて預ける",
   "overhaul_treasuregoblin": "宝ゴブリン",
   "overhaul_treasuregoblin_mythic": "神話の宝ゴブリン"
 }

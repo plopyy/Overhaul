@@ -1,4 +1,4 @@
-{
+﻿{
   "overhaul_sheet_title": "Характеристики",
   "overhaul_sheet_offense": "Атака",
   "overhaul_sheet_defense": "Защита",
@@ -1105,6 +1105,7 @@
   "overhaul_enchanttable_desc": "Старый алтарь, покрытый рунами, картами и костями, освещённый вечными свечами. Здесь будут зачаровывать.",
   "overhaul_enchant_tab_modify": "Изменить",
   "overhaul_enchant_tab_catalysts": "Катализаторы",
+  "overhaul_enchant_tab_powder": "Пыль",
   "overhaul_enchant_item": "Снаряжение",
   "overhaul_enchant_trophy": "Трофей",
   "overhaul_enchant_chances": "Шансы зачарования",
@@ -1581,6 +1582,15 @@
   "overhaul_transmog_removed": "Вид убран",
   "overhaul_transmog_equipped": "надето",
   "overhaul_transmog_changed": "изменено",
+  "overhaul_wallet_withdraw_hint": "Нажмите, чтобы снять в виде предметов",
+  "overhaul_treasure_chest": "Сундук с сокровищами",
+  "overhaul_wallet_on_you": "При себе",
+  "overhaul_wallet_in_chest": "Сундук",
+  "overhaul_wallet_amount": "Сумма",
+  "overhaul_wallet_amount_all": "Всё",
+  "overhaul_wallet_locked": "Только владелец может класть или забирать",
+  "overhaul_wallet_take_all": "Забрать всё",
+  "overhaul_wallet_deposit_all": "Положить всё",
   "overhaul_treasuregoblin": "Гоблин-казначей",
   "overhaul_treasuregoblin_mythic": "Мифический гоблин-казначей"
 }

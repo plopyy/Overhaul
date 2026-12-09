@@ -1,4 +1,4 @@
-{
+﻿{
   "overhaul_sheet_title": "Estadísticas",
   "overhaul_sheet_offense": "Ataque",
   "overhaul_sheet_defense": "Defensa",
@@ -1105,6 +1105,7 @@
   "overhaul_enchanttable_desc": "Un viejo altar cubierto de runas, mapas y huesos, iluminado por velas eternas. Aquí se encantará.",
   "overhaul_enchant_tab_modify": "Modificar",
   "overhaul_enchant_tab_catalysts": "Catalizadores",
+  "overhaul_enchant_tab_powder": "Polvo",
   "overhaul_enchant_item": "Equipo",
   "overhaul_enchant_trophy": "Trofeo",
   "overhaul_enchant_chances": "Probabilidades de encantamiento",
@@ -1581,6 +1582,15 @@
   "overhaul_transmog_removed": "Apariencia quitada",
   "overhaul_transmog_equipped": "equipado",
   "overhaul_transmog_changed": "cambiado",
+  "overhaul_wallet_withdraw_hint": "Haz clic para retirar como objetos",
+  "overhaul_treasure_chest": "Cofre del tesoro",
+  "overhaul_wallet_on_you": "Contigo",
+  "overhaul_wallet_in_chest": "Cofre",
+  "overhaul_wallet_amount": "Cantidad",
+  "overhaul_wallet_amount_all": "Todo",
+  "overhaul_wallet_locked": "Solo el propietario puede depositar o retirar",
+  "overhaul_wallet_take_all": "Sacar todo",
+  "overhaul_wallet_deposit_all": "Depositar todo",
   "overhaul_treasuregoblin": "Duende del tesoro",
   "overhaul_treasuregoblin_mythic": "Duende del tesoro mítico"
 }

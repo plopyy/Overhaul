@@ -1,4 +1,4 @@
-{
+﻿{
   "overhaul_sheet_title": "능력치",
   "overhaul_sheet_offense": "공격",
   "overhaul_sheet_defense": "방어",
@@ -1105,6 +1105,7 @@
   "overhaul_enchanttable_desc": "룬, 지도, 뼈로 뒤덮이고 영원한 촛불이 밝히는 오래된 제단. 이곳에서 마법을 부여한다.",
   "overhaul_enchant_tab_modify": "변경",
   "overhaul_enchant_tab_catalysts": "촉매",
+  "overhaul_enchant_tab_powder": "가루",
   "overhaul_enchant_item": "장비",
   "overhaul_enchant_trophy": "트로피",
   "overhaul_enchant_chances": "마법 부여 확률",
@@ -1581,6 +1582,15 @@
   "overhaul_transmog_removed": "외형 제거됨",
   "overhaul_transmog_equipped": "장착됨",
   "overhaul_transmog_changed": "변경됨",
+  "overhaul_wallet_withdraw_hint": "클릭하여 아이템으로 인출",
+  "overhaul_treasure_chest": "보물 상자",
+  "overhaul_wallet_on_you": "소지",
+  "overhaul_wallet_in_chest": "상자",
+  "overhaul_wallet_amount": "수량",
+  "overhaul_wallet_amount_all": "전부",
+  "overhaul_wallet_locked": "소유자만 넣거나 뺄 수 있습니다",
+  "overhaul_wallet_take_all": "모두 꺼내기",
+  "overhaul_wallet_deposit_all": "모두 넣기",
   "overhaul_treasuregoblin": "보물 고블린",
   "overhaul_treasuregoblin_mythic": "신화 보물 고블린"
 }
