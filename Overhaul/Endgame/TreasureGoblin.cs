@@ -23,7 +23,7 @@ namespace Overhaul.Endgame
         internal const string Normal = "Overhaul_TreasureGoblin", Mythic = "Overhaul_TreasureGoblinMythic";
         // Off while the look is being tested: the goblins stay idle (the vanish timer only starts once they flee).
         internal const bool Flees = true;
-        internal const float SpawnChance = .005f, VanishDelay = 30f, FleeDistance = 20f, RunSpeed = 8.5f;
+        internal const float SpawnChance = .005f, VanishDelay = 30f, FleeDistance = 20f, RunSpeed = 8.5f, PresenceRange = 60f;
         const string GoneKey = "overhaul_tg_gone", VanishRpc = "Overhaul_TreasureGoblinVanish", GobletRpc = "Overhaul_TreasureGoblinGoblet", HitLaughRpc = "Overhaul_TreasureGoblinHitLaugh";
         // Goblet throw: at a player within 8 m, every 10 s at most; the goblet leaves the hand at the release and is back 1.2 s later.
         internal const string Goblet = "Overhaul_TreasureGoblet";
@@ -166,11 +166,10 @@ namespace Overhaul.Endgame
         // Behaviour on every machine: presence laughs (all), the escape and the vanish timer (owner).
         internal sealed class Brain : MonoBehaviour
         {
-            Character character; ZNetView view; AudioSource audio; float nextLaugh, nextCheck, throwing; bool vanishing; Player target;
+            Character character; ZNetView view; AudioSource audio; float nextLaugh, nextCheck, throwing; bool vanishing, heard; Player target;
             void Awake()
             {
                 character = GetComponent<Character>(); view = GetComponent<ZNetView>();
-                nextLaugh = Time.time + UnityEngine.Random.Range(3f, 10f);
                 if (view && view.IsValid())
                 {
                     view.Register(VanishRpc, sender => OnVanish());
@@ -202,7 +201,12 @@ namespace Overhaul.Endgame
             void Update()
             {
                 if (vanishing || !character || character.IsDead()) return;
-                if (Time.time >= nextLaugh && Laughs.Length > 0) { nextLaugh = Time.time + UnityEngine.Random.Range(15f, 30f); Laugh(Laughs[UnityEngine.Random.Range(0, Laughs.Length)]); }
+                // Presence laugh: at once when the local player comes within 60 m, then every 15 to 30 s while they stay in range.
+                var me = Player.m_localPlayer;
+                bool inRange = me && (me.transform.position - transform.position).sqrMagnitude <= PresenceRange * PresenceRange;
+                if (inRange && (!heard || Time.time >= nextLaugh) && Laughs.Length > 0)
+                { nextLaugh = Time.time + UnityEngine.Random.Range(15f, 30f); Laugh(Laughs[UnityEngine.Random.Range(0, Laughs.Length)]); }
+                heard = inRange;
                 if (!view || !view.IsValid() || !view.IsOwner() || Time.time < nextCheck) return;
                 nextCheck = Time.time + .25f;
                 float gone = view.GetZDO().GetFloat(GoneKey, 0);
