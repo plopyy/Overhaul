@@ -201,11 +201,11 @@ namespace Overhaul.Endgame
             void Update()
             {
                 if (vanishing || !character || character.IsDead()) return;
-                // Presence laugh: at once when the local player comes within 60 m, then every 15 to 30 s while they stay in range.
+                // Presence laugh: at once when the local player comes within 60 m, then every 8 to 12 s while they stay in range.
                 var me = Player.m_localPlayer;
                 bool inRange = me && (me.transform.position - transform.position).sqrMagnitude <= PresenceRange * PresenceRange;
                 if (inRange && (!heard || Time.time >= nextLaugh) && Laughs.Length > 0)
-                { nextLaugh = Time.time + UnityEngine.Random.Range(15f, 30f); Laugh(Laughs[UnityEngine.Random.Range(0, Laughs.Length)]); }
+                { nextLaugh = Time.time + UnityEngine.Random.Range(8f, 12f); Laugh(Laughs[UnityEngine.Random.Range(0, Laughs.Length)]); }
                 heard = inRange;
                 if (!view || !view.IsValid() || !view.IsOwner() || Time.time < nextCheck) return;
                 nextCheck = Time.time + .25f;
