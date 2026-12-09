@@ -1582,6 +1582,14 @@
   "overhaul_transmog_equipped": "equipado",
   "overhaul_transmog_changed": "cambiado",
   "overhaul_wallet_withdraw_hint": "Haz clic para retirar como objetos",
+  "overhaul_treasure_chest": "Cofre del tesoro",
+  "overhaul_wallet_on_you": "Contigo",
+  "overhaul_wallet_in_chest": "Cofre",
+  "overhaul_wallet_amount": "Cantidad",
+  "overhaul_wallet_amount_all": "Todo",
+  "overhaul_wallet_locked": "Solo el propietario puede depositar o retirar",
+  "overhaul_wallet_take_all": "Sacar todo",
+  "overhaul_wallet_deposit_all": "Depositar todo",
   "overhaul_treasuregoblin": "Duende del tesoro",
   "overhaul_treasuregoblin_mythic": "Duende del tesoro mítico"
 }

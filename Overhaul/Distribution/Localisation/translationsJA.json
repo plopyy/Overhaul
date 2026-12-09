@@ -1582,6 +1582,14 @@
   "overhaul_transmog_equipped": "装備中",
   "overhaul_transmog_changed": "変更済み",
   "overhaul_wallet_withdraw_hint": "クリックしてアイテムとして引き出す",
+  "overhaul_treasure_chest": "宝箱",
+  "overhaul_wallet_on_you": "所持",
+  "overhaul_wallet_in_chest": "宝箱",
+  "overhaul_wallet_amount": "数量",
+  "overhaul_wallet_amount_all": "すべて",
+  "overhaul_wallet_locked": "所有者のみが預け入れ・引き出しできます",
+  "overhaul_wallet_take_all": "すべて取る",
+  "overhaul_wallet_deposit_all": "すべて預ける",
   "overhaul_treasuregoblin": "宝ゴブリン",
   "overhaul_treasuregoblin_mythic": "神話の宝ゴブリン"
 }

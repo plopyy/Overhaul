@@ -3478,6 +3478,14 @@
   "overhaul_transmog_equipped": "equipped",
   "overhaul_transmog_changed": "changed",
   "overhaul_wallet_withdraw_hint": "Click to withdraw as items",
+  "overhaul_treasure_chest": "Treasure chest",
+  "overhaul_wallet_on_you": "On you",
+  "overhaul_wallet_in_chest": "Chest",
+  "overhaul_wallet_amount": "Amount",
+  "overhaul_wallet_amount_all": "All",
+  "overhaul_wallet_locked": "Only the owner can deposit or take",
+  "overhaul_wallet_take_all": "Take all",
+  "overhaul_wallet_deposit_all": "Deposit all",
   "overhaul_treasuregoblin": "Treasure goblin",
   "overhaul_treasuregoblin_mythic": "Mythic treasure goblin"
 }

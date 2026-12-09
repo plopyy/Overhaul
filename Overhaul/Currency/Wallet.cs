@@ -62,7 +62,8 @@ namespace Overhaul.Currency
         {
             string text = Format(values);
             if (string.IsNullOrEmpty(text)) player.m_customData.Remove(SaveKey); else player.m_customData[SaveKey] = text;
-            cachedText = null; Changed?.Invoke();
+            // The cache is set to what was just written (a missing key and an emptied cache must never look alike).
+            cachedText = string.IsNullOrEmpty(text) ? null : text; cached = Parse(text); Changed?.Invoke();
         }
 
         internal static long Get(Kind kind, Player player = null) => kind != null && Read(player ?? Player.m_localPlayer).TryGetValue(kind.ID, out long v) ? v : 0;

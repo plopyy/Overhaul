@@ -1582,6 +1582,14 @@
   "overhaul_transmog_equipped": "已装备",
   "overhaul_transmog_changed": "已更改",
   "overhaul_wallet_withdraw_hint": "点击以物品形式取出",
+  "overhaul_treasure_chest": "宝箱",
+  "overhaul_wallet_on_you": "随身",
+  "overhaul_wallet_in_chest": "宝箱",
+  "overhaul_wallet_amount": "数量",
+  "overhaul_wallet_amount_all": "全部",
+  "overhaul_wallet_locked": "只有主人可以存取",
+  "overhaul_wallet_take_all": "全部取出",
+  "overhaul_wallet_deposit_all": "全部存入",
   "overhaul_treasuregoblin": "宝藏哥布林",
   "overhaul_treasuregoblin_mythic": "神话宝藏哥布林"
 }

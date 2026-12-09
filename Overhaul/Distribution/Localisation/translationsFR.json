@@ -3581,6 +3581,14 @@
   "overhaul_transmog_equipped": "équipé",
   "overhaul_transmog_changed": "modifié",
   "overhaul_wallet_withdraw_hint": "Cliquez pour retirer en objets",
+  "overhaul_treasure_chest": "Coffre au trésor",
+  "overhaul_wallet_on_you": "Sur vous",
+  "overhaul_wallet_in_chest": "Coffre",
+  "overhaul_wallet_amount": "Montant",
+  "overhaul_wallet_amount_all": "Tout",
+  "overhaul_wallet_locked": "Seul le propriétaire peut déposer ou retirer",
+  "overhaul_wallet_take_all": "Tout retirer",
+  "overhaul_wallet_deposit_all": "Tout déposer",
   "overhaul_treasuregoblin": "Gobelin au trésor",
   "overhaul_treasuregoblin_mythic": "Gobelin au trésor mythique"
 }

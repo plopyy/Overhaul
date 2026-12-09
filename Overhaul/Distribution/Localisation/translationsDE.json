@@ -1582,6 +1582,14 @@
   "overhaul_transmog_equipped": "ausgerüstet",
   "overhaul_transmog_changed": "geändert",
   "overhaul_wallet_withdraw_hint": "Klicken, um als Gegenstände abzuheben",
+  "overhaul_treasure_chest": "Schatztruhe",
+  "overhaul_wallet_on_you": "Bei dir",
+  "overhaul_wallet_in_chest": "Truhe",
+  "overhaul_wallet_amount": "Menge",
+  "overhaul_wallet_amount_all": "Alles",
+  "overhaul_wallet_locked": "Nur der Besitzer kann einzahlen oder abheben",
+  "overhaul_wallet_take_all": "Alles nehmen",
+  "overhaul_wallet_deposit_all": "Alles einzahlen",
   "overhaul_treasuregoblin": "Schatzgoblin",
   "overhaul_treasuregoblin_mythic": "Mythischer Schatzgoblin"
 }
