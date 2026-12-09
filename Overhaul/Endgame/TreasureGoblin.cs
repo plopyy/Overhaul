@@ -87,7 +87,7 @@ namespace Overhaul.Endgame
             var prefab = PrefabManager.Instance.CreateClonedPrefab(Goblet, attack.m_attackProjectile);
             var projectile = prefab.GetComponent<Projectile>();
             projectile.m_spawnOnHit = null; projectile.m_respawnItemOnHit = false; projectile.m_spawnItem = null; projectile.m_spawnOnTtl = false;
-            projectile.m_stayAfterHitStatic = true; projectile.m_stayAfterHitDynamic = false; projectile.m_stayTTL = 4f; projectile.m_ttl = 4f;
+            projectile.m_stayAfterHitStatic = false; projectile.m_stayAfterHitDynamic = false; projectile.m_stayTTL = 0f; projectile.m_ttl = 4f;  // gone on any hit
             projectile.m_rotateVisual = 900f; projectile.m_gravity = 0f;  // straight at the player
             var holder = projectile.m_visual ? projectile.m_visual.transform : prefab.transform;
             foreach (var r in holder.GetComponentsInChildren<Renderer>(true)) r.enabled = false;
