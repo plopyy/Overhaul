@@ -88,7 +88,7 @@ namespace Overhaul.Endgame
             var projectile = prefab.GetComponent<Projectile>();
             projectile.m_spawnOnHit = null; projectile.m_respawnItemOnHit = false; projectile.m_spawnItem = null; projectile.m_spawnOnTtl = false;
             projectile.m_stayAfterHitStatic = true; projectile.m_stayAfterHitDynamic = false; projectile.m_stayTTL = 4f; projectile.m_ttl = 4f;
-            projectile.m_rotateVisual = 900f;
+            projectile.m_rotateVisual = 900f; projectile.m_gravity = 0f;  // straight at the player
             var holder = projectile.m_visual ? projectile.m_visual.transform : prefab.transform;
             foreach (var r in holder.GetComponentsInChildren<Renderer>(true)) r.enabled = false;
             var cup = Object.Instantiate(look, holder, false); cup.name = "Goblet";
@@ -231,18 +231,31 @@ namespace Overhaul.Endgame
             void Release()
             {
                 if (!character || character.IsDead() || !target || vanishing) return;
-                view.InvokeRPC(ZNetView.Everybody, GobletRpc, false);
+                Face(target); view.InvokeRPC(ZNetView.Everybody, GobletRpc, false);
                 var prefab = ZNetScene.instance.GetPrefab(Goblet); if (!prefab) return;
                 var hand = transform.GetComponentsInChildren<Transform>().FirstOrDefault(t => t.name == "RightHand");
                 Vector3 from = hand ? hand.position : character.GetCenterPoint() + transform.forward * .5f;
-                Vector3 aim = target.GetHeadPoint(); float flight = Vector3.Distance(from, aim) / ThrowSpeed;
+                Vector3 aim = target.GetHeadPoint();
                 var projectile = Instantiate(prefab, from, Quaternion.LookRotation(aim - from)).GetComponent<Projectile>();
-                float gravity = projectile.m_gravity;
-                Vector3 velocity = (aim - from) / flight + Vector3.up * (gravity * flight * .5f);
+                Vector3 velocity = (aim - from).normalized * ThrowSpeed;
                 var hit = new HitData { m_dodgeable = true, m_blockable = false, m_staggerMultiplier = 100f, m_pushForce = 4f };
                 hit.m_damage.m_blunt = 5f; hit.SetAttacker(character);
                 projectile.Setup(character, velocity, -1f, hit, null, null);
                 Invoke(nameof(GobletBackInHand), GobletBack);
+            }
+            // Turned straight to the player (no slow AI turn), on the ground plane.
+            void Face(Player p)
+            {
+                if (!p) return; var d = p.transform.position - transform.position; d.y = 0; if (d.sqrMagnitude < .01f) return;
+                transform.rotation = Quaternion.LookRotation(d); character.SetLookDir(d.normalized, 0);
+            }
+            // A clear straight line from chest height to the player's head: nothing solid (terrain, rocks, trees, buildings) between.
+            static int blockers = -1;
+            bool Clear(Player p)
+            {
+                if (blockers < 0) blockers = LayerMask.GetMask("Default", "static_solid", "Default_small", "piece", "terrain", "vehicle");
+                Vector3 from = character.GetCenterPoint(), to = p.GetHeadPoint();
+                return !Physics.Linecast(from, to, blockers, QueryTriggerInteraction.Ignore);
             }
             void GobletBackInHand() { if (view && view.IsValid()) view.InvokeRPC(ZNetView.Everybody, GobletRpc, true); }
             void Remove() { if (view && view.IsValid() && view.IsOwner()) ZNetScene.instance.Destroy(gameObject); }
@@ -252,12 +265,12 @@ namespace Overhaul.Endgame
                 if (vanishing) { ai.StopMoving(); return; }
                 var zdo = view.GetZDO();
                 // Throwing: stands still facing its target until the goblet is gone.
-                if (Time.time < throwing) { ai.StopMoving(); if (target) ai.LookAt(target.GetHeadPoint()); return; }
+                if (Time.time < throwing) { ai.StopMoving(); Face(target); return; }
                 var near = Player.GetClosestPlayer(transform.position, ThrowRange);
-                if (near && !near.IsDead() && Time.time >= nextThrow && !string.IsNullOrEmpty(throwTrigger) && ai.CanSeeTarget(near))
+                if (near && !near.IsDead() && Time.time >= nextThrow && !string.IsNullOrEmpty(throwTrigger) && Clear(near))
                 {
                     target = near; nextThrow = Time.time + ThrowCooldown; throwing = Time.time + ThrowRelease + .35f;
-                    ai.StopMoving(); ai.LookAt(target.GetHeadPoint());
+                    ai.StopMoving(); Face(target);
                     character.GetZAnim()?.SetTrigger(throwTrigger);
                     Invoke(nameof(Release), ThrowRelease);
                     return;
