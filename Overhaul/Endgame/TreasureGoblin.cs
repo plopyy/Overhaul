@@ -24,7 +24,11 @@ namespace Overhaul.Endgame
         // Off while the look is being tested: the goblins stay idle (the vanish timer only starts once they flee).
         internal const bool Flees = false;
         internal const float SpawnChance = .005f, VanishDelay = 30f, FleeDistance = 20f, RunSpeed = 8.5f;
-        const string GoneKey = "overhaul_tg_gone", VanishRpc = "Overhaul_TreasureGoblinVanish";
+        const string GoneKey = "overhaul_tg_gone", VanishRpc = "Overhaul_TreasureGoblinVanish", GobletRpc = "Overhaul_TreasureGoblinGoblet", HitLaughRpc = "Overhaul_TreasureGoblinHitLaugh";
+        // Goblet throw: at a player within 8 m, every 10 s at most; the goblet leaves the hand at the release and is back 1.2 s later.
+        internal const string Goblet = "Overhaul_TreasureGoblet";
+        internal const float ThrowRange = 8f, ThrowCooldown = 10f, ThrowRelease = .55f, GobletBack = 1.2f, ThrowSpeed = 22f;
+        static string throwTrigger = "";
         static AssetBundle bundle;
         internal static AudioClip[] Laughs = new AudioClip[0];
         internal static AudioClip HitLaugh;
@@ -42,6 +46,7 @@ namespace Overhaul.Endgame
             if (!visual || !avatar) { Log.LogError("Treasure goblin: TreasureGoblin_Visual or its avatar missing from overhaul_treasuregoblin"); return; }
             HitLaugh = bundle.LoadAsset<AudioClip>("laugh02_75");
             Laughs = new[] { bundle.LoadAsset<AudioClip>("laugh03_75"), bundle.LoadAsset<AudioClip>("laugh04_75") }.Where(c => c).ToArray();
+            MakeGoblet(bundle.LoadAsset<GameObject>("TreasureGoblin_GobletThrown"));
             Make(Normal, false, visual, avatar);
             Make(Mythic, true, visual, avatar);
         }
@@ -68,6 +73,25 @@ namespace Overhaul.Endgame
             if (mythic) prefab.transform.localScale = Vector3.one * 1.5f;
             Dress(prefab, look, avatar, mythic);
             prefab.AddComponent<Brain>();
+            PrefabManager.Instance.AddPrefab(new CustomPrefab(prefab, false));
+        }
+
+        // The thrown goblet: the projectile of the goblin's own spear throw (sounds, hit effects), its spear swapped for the
+        // goblet spinning; it stays a few seconds where it lands and can never be picked up. The throw animation is the spear's.
+        static void MakeGoblet(GameObject look)
+        {
+            var spear = PrefabManager.Instance.GetPrefab("GoblinSpear")?.GetComponent<ItemDrop>();
+            var attack = spear ? spear.m_itemData.m_shared.m_attack : null;
+            if (attack == null || !attack.m_attackProjectile || !look) { Log.LogError("Treasure goblin: GoblinSpear projectile or thrown goblet missing"); return; }
+            throwTrigger = attack.m_attackAnimation;
+            var prefab = PrefabManager.Instance.CreateClonedPrefab(Goblet, attack.m_attackProjectile);
+            var projectile = prefab.GetComponent<Projectile>();
+            projectile.m_spawnOnHit = null; projectile.m_respawnItemOnHit = false; projectile.m_spawnItem = null; projectile.m_spawnOnTtl = false;
+            projectile.m_stayAfterHitStatic = true; projectile.m_stayAfterHitDynamic = false; projectile.m_stayTTL = 4f; projectile.m_ttl = 4f;
+            projectile.m_rotateVisual = 900f;
+            var holder = projectile.m_visual ? projectile.m_visual.transform : prefab.transform;
+            foreach (var r in holder.GetComponentsInChildren<Renderer>(true)) r.enabled = false;
+            var cup = Object.Instantiate(look, holder, false); cup.name = "Goblet";
             PrefabManager.Instance.AddPrefab(new CustomPrefab(prefab, false));
         }
 
@@ -142,23 +166,37 @@ namespace Overhaul.Endgame
         // Behaviour on every machine: presence laughs (all), the escape and the vanish timer (owner).
         internal sealed class Brain : MonoBehaviour
         {
-            Character character; ZNetView view; AudioSource audio; float nextLaugh, nextCheck; bool vanishing;
+            Character character; ZNetView view; AudioSource audio; float nextLaugh, nextCheck, nextThrow, throwing; bool vanishing; Player target;
             void Awake()
             {
                 character = GetComponent<Character>(); view = GetComponent<ZNetView>();
                 nextLaugh = Time.time + UnityEngine.Random.Range(3f, 10f);
-                if (view && view.IsValid()) view.Register(VanishRpc, sender => OnVanish());
+                if (view && view.IsValid())
+                {
+                    view.Register(VanishRpc, sender => OnVanish());
+                    view.Register<bool>(GobletRpc, (sender, inHand) => ShowGoblet(inHand));
+                    view.Register(HitLaughRpc, sender => Laugh(HitLaugh));
+                }
             }
             AudioSource Audio()
             {
                 if (audio) return audio;
                 audio = gameObject.AddComponent<AudioSource>(); audio.spatialBlend = 1; audio.minDistance = 6; audio.maxDistance = 60;
                 audio.rolloffMode = AudioRolloffMode.Linear; audio.dopplerLevel = 0;
-                var native = ZNetScene.instance ? ZNetScene.instance.GetPrefab("sfx_goblin_idle") : null;
-                var source = native ? native.GetComponentInChildren<AudioSource>(true) : null;
-                if (source) audio.outputAudioMixerGroup = source.outputAudioMixerGroup;
-                else if (AudioMan.instance) audio.outputAudioMixerGroup = AudioMan.instance.m_masterMixer.FindMatchingGroups("SFX").FirstOrDefault();
+                // Dry: no reverb zone or mixer reverb on the laughs (they came out with an echo).
+                audio.bypassReverbZones = true; audio.reverbZoneMix = 0;
+                audio.outputAudioMixerGroup = DryGroup();
                 return audio;
+            }
+            static UnityEngine.Audio.AudioMixerGroup dry; static bool dryLooked;
+            internal static UnityEngine.Audio.AudioMixerGroup DryGroup()
+            {
+                if (dryLooked) return dry; if (!AudioMan.instance) return null; dryLooked = true;
+                var groups = AudioMan.instance.m_masterMixer.FindMatchingGroups("");
+                Log.LogInfo("Treasure goblin: mixer groups " + string.Join(", ", groups.Select(g => g.name)));
+                dry = groups.FirstOrDefault(g => g.name.IndexOf("noreverb", StringComparison.OrdinalIgnoreCase) >= 0 || g.name.IndexOf("dry", StringComparison.OrdinalIgnoreCase) >= 0)
+                      ?? groups.FirstOrDefault(g => g.name == "SFX");
+                return dry;
             }
             internal void Laugh(AudioClip clip) { if (clip && !(ZNet.instance && ZNet.instance.IsDedicated())) Audio().PlayOneShot(clip); }
             void Update()
@@ -179,16 +217,51 @@ namespace Overhaul.Endgame
                 {
                     var go = new GameObject("Overhaul goblin laugh"); go.transform.position = transform.position;
                     var a = go.AddComponent<AudioSource>(); a.clip = Laughs[0]; a.spatialBlend = 1; a.maxDistance = 60; a.rolloffMode = AudioRolloffMode.Linear;
-                    a.outputAudioMixerGroup = Audio().outputAudioMixerGroup; a.Play(); Destroy(go, 4);
+                    a.outputAudioMixerGroup = DryGroup(); a.bypassReverbZones = true; a.reverbZoneMix = 0; a.Play(); Destroy(go, 4);
                 }
                 foreach (var r in GetComponentsInChildren<Renderer>()) r.enabled = false;
             }
+            // The goblet in the hand hidden while it flies; back with a burst of the aura's sparks.
+            void ShowGoblet(bool inHand)
+            {
+                var cup = transform.GetComponentsInChildren<SkinnedMeshRenderer>(true).FirstOrDefault(r => r.name == "Goblet"); if (cup) cup.enabled = inHand;
+                if (!inHand) return;
+                foreach (var ps in GetComponentsInChildren<ParticleSystem>()) if (ps.name == "Sparks") ps.Emit(40);
+            }
+            void Release()
+            {
+                if (!character || character.IsDead() || !target || vanishing) return;
+                view.InvokeRPC(ZNetView.Everybody, GobletRpc, false);
+                var prefab = ZNetScene.instance.GetPrefab(Goblet); if (!prefab) return;
+                var hand = transform.GetComponentsInChildren<Transform>().FirstOrDefault(t => t.name == "RightHand");
+                Vector3 from = hand ? hand.position : character.GetCenterPoint() + transform.forward * .5f;
+                Vector3 aim = target.GetHeadPoint(); float flight = Vector3.Distance(from, aim) / ThrowSpeed;
+                var projectile = Instantiate(prefab, from, Quaternion.LookRotation(aim - from)).GetComponent<Projectile>();
+                float gravity = projectile.m_gravity;
+                Vector3 velocity = (aim - from) / flight + Vector3.up * (gravity * flight * .5f);
+                var hit = new HitData { m_dodgeable = true, m_blockable = false, m_staggerMultiplier = 100f, m_pushForce = 4f };
+                hit.m_damage.m_blunt = 5f; hit.SetAttacker(character);
+                projectile.Setup(character, velocity, -1f, hit, null, null);
+                Invoke(nameof(GobletBackInHand), GobletBack);
+            }
+            void GobletBackInHand() { if (view && view.IsValid()) view.InvokeRPC(ZNetView.Everybody, GobletRpc, true); }
             void Remove() { if (view && view.IsValid() && view.IsOwner()) ZNetScene.instance.Destroy(gameObject); }
             // Owner: idle until a player comes near, then flee for good; the 30 s start at the first flight.
             internal void Think(MonsterAI ai, float dt)
             {
                 if (vanishing) { ai.StopMoving(); return; }
                 var zdo = view.GetZDO();
+                // Throwing: stands still facing its target until the goblet is gone.
+                if (Time.time < throwing) { ai.StopMoving(); if (target) ai.LookAt(target.GetHeadPoint()); return; }
+                var near = Player.GetClosestPlayer(transform.position, ThrowRange);
+                if (near && !near.IsDead() && Time.time >= nextThrow && !string.IsNullOrEmpty(throwTrigger) && ai.CanSeeTarget(near))
+                {
+                    target = near; nextThrow = Time.time + ThrowCooldown; throwing = Time.time + ThrowRelease + .35f;
+                    ai.StopMoving(); ai.LookAt(target.GetHeadPoint());
+                    character.GetZAnim()?.SetTrigger(throwTrigger);
+                    Invoke(nameof(Release), ThrowRelease);
+                    return;
+                }
                 var player = Player.GetClosestPlayer(transform.position, FleeDistance);
                 bool fleeing = zdo.GetFloat(GoneKey, 0) > 0;
                 if (player && !fleeing && Flees) { zdo.Set(GoneKey, (float)ZNet.instance.GetTimeSeconds() + VanishDelay); fleeing = true; }
@@ -215,6 +288,23 @@ namespace Overhaul.Endgame
         private static class Hurt
         {
             private static void Postfix(Character __instance) { var b = __instance.GetComponent<Brain>(); if (b) b.Hit(); }
+        }
+
+        // The goblet on a player: a dash dodges it (like a roll); a hit cancels the player's dash, staggers them (the
+        // native stagger interrupts attack, block and run) and makes the goblin laugh as it goes.
+        [HarmonyPatch(typeof(Character), "RPC_Damage")]
+        private static class GobletHit
+        {
+            private static bool Prefix(Character __instance, HitData hit)
+            {
+                if (!(__instance is Player player) || player != Player.m_localPlayer || hit == null) return true;
+                var goblin = hit.GetAttacker(); if (!goblin || !goblin.GetComponent<Brain>()) return true;
+                if (DynamicCombat.IsDashing(player)) return false;
+                if (player.IsDodgeInvincible()) return true;
+                DynamicCombat.CancelDash(player);
+                goblin.m_nview.InvokeRPC(ZNetView.Everybody, HitLaughRpc);
+                return true;
+            }
         }
 
         // Loot, dropped by the owner as it dies.

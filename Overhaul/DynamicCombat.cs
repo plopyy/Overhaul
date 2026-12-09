@@ -1250,6 +1250,14 @@ namespace Overhaul
 		private static GameObject FindLoadedPrefab(string prefabName) =>
             Jotunn.Managers.PrefabManager.Instance.GetPrefab(prefabName);
 
+		// Ends a running dash now, as if its time ran out (treasure goblin's goblet hit).
+		public static void CancelDash(Player player)
+		{
+			if (!IsDashing(player)) return;
+			dashTimeRemaining = 0.0001f;
+			UpdateDash(player, 1f);
+		}
+
 		public static bool IsDashing(Player player)
 		{
 			return player != null && player == Player.m_localPlayer && dashTimeRemaining > 0f;
