@@ -23,6 +23,10 @@ namespace AugaUnity
         void ScrollToTop()
         {
             if (toTop <= 0) return; toTop--;
+            // The game's ResetView sets the cells' pivot from the window's size before it is resized here: centred
+            // (pivot 0.5) when the old size held every row, so the scroll opened in the middle. Always from the top.
+            var root = Grid ? Grid.m_gridRoot : null;
+            if (root) { root.pivot = new Vector2(root.pivot.x, 1f); root.anchoredPosition = new Vector2(root.anchoredPosition.x, 0f); }
             var scroll = GetComponentInChildren<UnityEngine.UI.ScrollRect>(true);
             if (scroll) { scroll.StopMovement(); scroll.verticalNormalizedPosition = 1f; }
         }
@@ -41,6 +45,7 @@ namespace AugaUnity
             var rect = (RectTransform)transform;
             if (rect.sizeDelta == size) return;
             rect.sizeDelta = size;
+            toTop = 2; // back to the top once the cells are laid out on the new size
             // The game lays the cells out once, centred on the grid's width at that moment (the window's previous size):
             // a size of 0 makes its next update lay them out again on the new width.
             Grid.m_width = 0;
