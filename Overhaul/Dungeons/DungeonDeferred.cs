@@ -35,6 +35,8 @@ namespace Overhaul.Dungeons
                 var capture = Current;
                 var location = __instance.GetComponentInParent<Location>();
                 if (location && NotDeferred.Contains(Utils.GetPrefabName(location.gameObject))) return true;
+                // Outdoor generators (goblin camps, fortresses, excavations...) have no door to ask for them: never deferred.
+                if (location && !location.m_hasInterior) return true;
                 // Only inside the initial spawn of a supported location (DungeonLocationPatch), never a reset's staging.
                 if (capture == null || capture.Staging || capture.Parent != null || mode == ZoneSystem.SpawnMode.Client || !DeferOn) return true;
                 capture.Deferred = true;
@@ -107,6 +109,14 @@ namespace Overhaul.Dungeons
             player.m_teleportTargetPos = target; player.m_teleportTargetRot = door.m_targetPoint.transform.rotation;
             player.transform.position = target;
             return true;
+        }
+
+        // Outdoor sites wrongly left ungenerated before 2.4.0.746 (no door to ask for them): generated when a player comes near.
+        internal static readonly HashSet<string> Outdoor = new HashSet<string>(
+            ("GoblinCamp2,GoblinCamp2_1,Hildir_plainsfortress,NorthVillage,CharredFortress," + DungeonPolicy.MistlandsSurface).Split(','));
+        internal static void RepairOutdoor(ZDO proxy, string locationName)
+        {
+            if (proxy != null && locationName != null && Outdoor.Contains(locationName) && proxy.GetBool(DeferredKey, false)) AskFirst(proxy.m_uid);
         }
 
         // ---- Server: the request queued, first generations before scheduled resets ----

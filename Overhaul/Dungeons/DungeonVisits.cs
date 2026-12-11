@@ -87,6 +87,8 @@ namespace Overhaul.Dungeons
                     foreach (ZDOID id in candidates)
                     {
                         ZDO proxy = session.GetZDO(id);
+                        if (proxy != null && proxy.GetBool(DeferredKey, false))
+                            RepairOutdoor(proxy, ZoneSystem.instance.GetLocation(proxy.GetInt(ZDOVars.s_location, 0))?.m_prefab.name);
                         if (proxy == null || proxy.GetLong(VisitStartedKey, 0) != 0) continue;
                         byte[] journal = proxy.GetByteArray(JournalKey, null);
                         if (journal != null && journal.Length != 0) continue;
