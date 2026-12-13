@@ -1,13 +1,16 @@
 ﻿# Changelog
 
-## 2.4.0 (in progress)
+## 2.4.2 (in progress)
 
-- Chest and wardrobe windows always open scrolled to the top (they could open in the middle of their rows). (2.4.0.749)
-- Goblin camps (and the other outdoor dungeon sites: Hildir's fortress, Ashlands fortress, dvergr excavations...) appear again: they were left empty waiting for a door that doesn't exist. Camps already affected fill in when a player comes near. (2.4.0.747)
 - New creature, the treasure goblin: a rare goblin with a sack of loot and a golden aura (about 1 natural spawn in 200), standing still until a player comes near, then running away; it vanishes with a laugh 30 s after it starts fleeing (each hit restarts the 30 s). It never fights back except for throwing its goblet at a player who gets too close (dodge it with a roll or a dash; a hit stops what you are doing and staggers you), and drops a pile of coins in small stacks plus a few valuables of the biome. A bigger mythic version wears a sky blue, white and pink aura. (2.4.0.709, 2.4.0.729)
 - Coins and mystic powder are now a wallet instead of inventory items: whatever you pick up, take from a chest or get from a trader is added straight to your counters (no stack or weight limit) and shown in the bag's footer between armour and weight; clicking one drops the chosen amount at your feet as items to give to someone (you can't pick them back up for 5 s). Recipes and traders pay from it. Coins and powder still in chests turn into wallet money when you take them. On death the whole wallet goes into your tombstone. The decorative treasure chest now stores wallet money: everyone can see what it holds, only the player who built it can deposit or take. (2.4.0.733, 2.4.0.741)
 - Enchanting table: a new Powder tab picks the rarity and pays its mystic powder cost from the wallet; the Enchant tab takes trophies only.
 - Threat: kills in the biome you stand in fill a threat gauge (Normal 1, Captain 2, Elite 5; not in Meadows, Ocean or dungeons; changing biome empties it). Full (Black Forest 20, +20 per biome, max 100), it starts an event around you: 1 to 5 waves of the biome's creatures hunting you, then a final foe (upgraded Elder in the Mistlands, upgraded Moder in the Deep North). Leaving the area for 10 s or letting two waves pile up ends it; 30 s before kills count again.
+
+## 2.4.1 (released)
+
+- Chest and wardrobe windows always open scrolled to the top (they could open in the middle of their rows). (2.4.0.749)
+- Goblin camps (and the other outdoor dungeon sites: Hildir's fortress, Ashlands fortress, dvergr excavations...) appear again: they were left empty waiting for a door that doesn't exist. Camps already affected fill in when a player comes near. (2.4.0.747)
 - Progression tab: the remaining stutter is gone (the game language was looked up through every known culture about a hundred times per refresh; it is now set once when the game loads its translations). (2.4.0.707, 2.4.0.708)
 - Build menu open: the key hints box keeps the building shortcuts and the building options window (checkerboard floors). (2.4.0.707)
 - Character tab: titled "Statistics" instead of the player name, with its own tab rune (it shared the Progression tab's). (2.4.0.706)
@@ -15,6 +18,9 @@
 - Character sheet: max carry weight shows ∞ with the Unburdened passive instead of -2147483648. (2.4.0.705)
 - Message log tab: game messages (new pieces, etc.) are shown translated instead of raw $ codes. (2.4.0.704)
 - Progression tab (right panel): no more stutter while it is open; it no longer searches its whole window and rebuilds every text and tooltip four times a second. (2.4.0.703)
+
+## 2.4.0 (released)
+
 - Package: ClassSkill.cfg, Spells.cfg and FrozenRocks.cfg no longer shipped or created while the class and magic systems are off. (2.4.0.702)
 - New translations: German, Spanish, Russian, Simplified Chinese, Japanese and Korean for all of Overhaul's texts (game language picks them automatically). (2.4.0.701)
 - Raids and boss-key spawns are back on by default ([World] Raids / BossKeySpawns = true); false still turns them off.
