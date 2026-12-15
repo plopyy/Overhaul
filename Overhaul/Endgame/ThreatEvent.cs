@@ -32,7 +32,7 @@ namespace Overhaul.Endgame
             Current = go.AddComponent<ThreatEvent>();
             Current.player = player; Current.biome = biome; Current.center = player.transform.position;
             Current.total = Threat.Waves(biome); Current.id = player.GetPlayerID();
-            Magic.Warnings.Play(Magic.Warnings.Thunder, player.transform.position);
+            if (player == Player.m_localPlayer) CorruptionSound.Play();
             Current.Banner(Localization.instance.Localize("$overhaul_threat_start"));
             Utility.Log.LogInfo("Threat event started in " + biome + " (" + Current.total + " waves)");
             Current.SpawnWave();
