@@ -7,16 +7,17 @@ using UnityEngine;
 namespace Overhaul.Endgame
 {
     // The threat event, run by the client of the player whose gauge filled (Threat): a big rumble, then the biome's waves
-    // (Black Forest 1, +1 per biome, at most 5), each 1-2 elites, 4-8 captains and 6-10 normals of that biome in a 20-100 m
-    // ring around the player, all hunting that player. The next wave comes after 1 min or as soon as the previous one is
+    // (Black Forest 1, +1 per biome, at most 5), each 0-1 elite, 2-3 captains and 3-5 normals of that biome around the
+    // event's centre (normals and captains 6-16 m away, elites and the final foe 16-20 m), all hunting that player. The next wave comes after 1 min or as soon as the previous one is
     // cleared; a wave still alive when the following one's minute ends stops the event (2 waves alive at most). After the
     // last wave: the final foe (a champion up to the Plains, an upgraded Elder in the Mistlands, an upgraded Moder in the Deep
-    // North). Killing it ends the event. The event area is the 100 m circle where it started: it stops after 10 s with no
-    // player inside. On a stop the event's creatures vanish.
+    // North). Killing it ends the event. The event area is the 20 m circle where it started; it stops after 15 s with no
+    // player within 30 m of its centre (a little margin to fight outside the bubble). On a stop the event's creatures vanish.
     internal sealed class ThreatEvent : MonoBehaviour
     {
         internal const string TagKey = "Overhaul.Threat";
-        const float Area = 100f, AreaGrace = 10f, WaveTime = 60f, RingMin = 20f, RingMax = 100f;
+        internal const float Radius = 20f;
+        const float CancelRange = 30f, AreaGrace = 15f, WaveTime = 60f, InnerMin = 6f, InnerMax = 16f;
         static readonly string[] Excluded = { "Hildir", "_nochest", "Bros", "Dverger", "Dyrnwyn", "Serpent", "Leech", "Hare", "Moose", "Deer", "Seal" };
 
         internal static ThreatEvent Current;
@@ -42,7 +43,7 @@ namespace Overhaul.Endgame
             if (over || Time.time < nextCheck) return;
             nextCheck = Time.time + .5f;
             if (!player || player.IsDead() && !AnyoneInArea()) { Stop(false); return; }
-            // Event area: no player inside for 10 s cancels it.
+            // Event area: no player within 30 m of the centre for 15 s cancels it.
             if (AnyoneInArea()) emptySince = -1f;
             else if (emptySince < 0f) emptySince = Time.time;
             else if (Time.time - emptySince > AreaGrace) { Stop(false); return; }
@@ -61,7 +62,7 @@ namespace Overhaul.Endgame
             {
                 if (!p || p.IsDead()) continue;
                 var d = p.transform.position - center; d.y = 0;
-                if (d.magnitude <= Area) return true;
+                if (d.magnitude <= CancelRange) return true;
             }
             return false;
         }
@@ -84,11 +85,11 @@ namespace Overhaul.Endgame
         void SpawnWave()
         {
             var wave = new List<ZDOID>();
-            foreach (var (category, min, max) in new[] { ("Elite", 1, 2), ("Captain", 4, 8), ("Normal", 6, 10) })
+            foreach (var (category, min, max) in new[] { ("Elite", 0, 1), ("Captain", 2, 3), ("Normal", 3, 5) })
             {
                 var pool = Pool(category); if (pool.Count == 0) continue;
                 int count = Random.Range(min, max + 1);
-                for (int i = 0; i < count; i++) { var c = Spawn(pool[Random.Range(0, pool.Count)], 1); if (c) wave.Add(c.GetZDOID()); }
+                for (int i = 0; i < count; i++) { var c = Spawn(pool[Random.Range(0, pool.Count)], 1, category == "Elite"); if (c) wave.Add(c.GetZDOID()); }
             }
             waves.Add(wave); spawned++; lastSpawn = Time.time;
             player.Message(MessageHud.MessageType.Center, Localization.instance.Localize("$overhaul_threat_wave", spawned.ToString(), total.ToString()));
@@ -101,18 +102,19 @@ namespace Overhaul.Endgame
             // a stand-in for the champion (aura elites are not made yet), at 2 stars.
             GameObject prefab = tier == 5 ? ZNetScene.instance.GetPrefab("gd_king") : tier == 7 ? ZNetScene.instance.GetPrefab("Dragon") : null;
             if (!prefab) { var pool = Pool("Elite"); if (pool.Count > 0) prefab = pool[Random.Range(0, pool.Count)]; }
-            var foe = prefab ? Spawn(prefab, 3) : null;
+            var foe = prefab ? Spawn(prefab, 3, true) : null;
             finalSpawned = true; final = foe ? foe.GetZDOID() : ZDOID.None;
             player.Message(MessageHud.MessageType.Center, Localization.instance.Localize("$overhaul_threat_final"));
         }
 
-        Character Spawn(GameObject prefab, int level)
+        // Normals and captains 6-16 m from the event's centre, elites and the final foe on its edge (16-20 m).
+        Character Spawn(GameObject prefab, int level, bool outer)
         {
-            Vector3 at = player.transform.position;
+            Vector3 at = center;
             for (int attempt = 0; attempt < 20; attempt++)
             {
-                var dir = Random.insideUnitCircle.normalized * Random.Range(RingMin, RingMax);
-                var p = player.transform.position + new Vector3(dir.x, 0, dir.y);
+                var dir = Random.insideUnitCircle.normalized * (outer ? Random.Range(InnerMax, Radius) : Random.Range(InnerMin, InnerMax));
+                var p = center + new Vector3(dir.x, 0, dir.y);
                 if (!ZoneSystem.instance.GetSolidHeight(p, out float height)) continue;
                 if (height < ZoneSystem.instance.m_waterLevel + .5f) continue;
                 p.y = height + .5f; at = p; break;
