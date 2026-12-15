@@ -33,7 +33,7 @@ namespace Overhaul.Endgame
             Current.player = player; Current.biome = biome; Current.center = player.transform.position;
             Current.total = Threat.Waves(biome); Current.id = player.GetPlayerID();
             Magic.Warnings.Play(Magic.Warnings.Thunder, player.transform.position);
-            player.Message(MessageHud.MessageType.Center, Localization.instance.Localize("$overhaul_threat_start"));
+            Current.Banner(Localization.instance.Localize("$overhaul_threat_start"));
             Utility.Log.LogInfo("Threat event started in " + biome + " (" + Current.total + " waves)");
             Current.SpawnWave();
         }
@@ -92,7 +92,15 @@ namespace Overhaul.Endgame
                 for (int i = 0; i < count; i++) { var c = Spawn(pool[Random.Range(0, pool.Count)], 1, category == "Elite"); if (c) wave.Add(c.GetZDOID()); }
             }
             waves.Add(wave); spawned++; lastSpawn = Time.time;
-            player.Message(MessageHud.MessageType.Center, Localization.instance.Localize("$overhaul_threat_wave", spawned.ToString(), total.ToString()));
+            Banner(Localization.instance.Localize("$overhaul_threat_wave", spawned.ToString(), total.ToString()));
+        }
+
+        // Big banner, the same as a new biome or a level up; another player than the local one gets the usual centre message.
+        void Banner(string text)
+        {
+            if (!player) return;
+            if (player == Player.m_localPlayer && MessageHud.instance) MessageHud.instance.ShowBiomeFoundMsg(text, true);
+            else player.Message(MessageHud.MessageType.Center, text);
         }
 
         void SpawnFinal()
@@ -104,7 +112,7 @@ namespace Overhaul.Endgame
             if (!prefab) { var pool = Pool("Elite"); if (pool.Count > 0) prefab = pool[Random.Range(0, pool.Count)]; }
             var foe = prefab ? Spawn(prefab, 3, true) : null;
             finalSpawned = true; final = foe ? foe.GetZDOID() : ZDOID.None;
-            player.Message(MessageHud.MessageType.Center, Localization.instance.Localize("$overhaul_threat_final"));
+            Banner(Localization.instance.Localize("$overhaul_threat_final"));
         }
 
         // Normals and captains 6-16 m from the event's centre, elites and the final foe on its edge (16-20 m).
@@ -135,7 +143,7 @@ namespace Overhaul.Endgame
             if (over) return;
             over = true;
             if (!cleared) Despawn(id);
-            if (player) player.Message(MessageHud.MessageType.Center, Localization.instance.Localize(cleared ? "$overhaul_threat_cleared" : "$overhaul_threat_failed"));
+            Banner(Localization.instance.Localize(cleared ? "$overhaul_threat_cleared" : "$overhaul_threat_failed"));
             Threat.ReportEnd(cleared);
             Destroy(gameObject);
         }
