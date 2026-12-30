@@ -149,11 +149,22 @@ namespace Overhaul.Performance
             if (!job.Result) return false;
             proxy.m_instance = job.Result;
             job.Result.transform.SetParent(proxy.transform, true);
+            // Boss altars and one-time spawners look for their network object above them in Start, which ran while the copy had
+            // no parent yet (offerings then did nothing): started again now that it has one.
+            foreach (var bowl in job.Result.GetComponentsInChildren<OfferingBowl>()) bowl.Start();
+            foreach (var spawner in job.Result.GetComponentsInChildren<SpawnPrefab>()) spawner.Start();
             proxy.m_nview.LoadFields();
             proxy.m_locationNeedsSpawn = false;
             if (proxy.m_zdoSetToBeLoadingInZone != null) { ZoneSystem.instance.UnsetLoadingInZone(proxy.m_zdoSetToBeLoadingInZone); proxy.m_zdoSetToBeLoadingInZone = null; }
             return true;
         }
+
+        // Started once with their network object: Unity's own Start coming after Attach's must not register the calls twice.
+        [HarmonyPatch(typeof(OfferingBowl), nameof(OfferingBowl.Start))]
+        private static class AltarStart { private static bool Prefix(OfferingBowl __instance) => !__instance.m_nview; }
+
+        [HarmonyPatch(typeof(SpawnPrefab), nameof(SpawnPrefab.Start))]
+        private static class SpawnerStart { private static bool Prefix(SpawnPrefab __instance) => !__instance.m_nview; }
 
         // The game spawns a location itself while its prefab is being copied: the copy is finished first.
         [HarmonyPatch(typeof(ZoneSystem), nameof(ZoneSystem.SpawnLocation))]
