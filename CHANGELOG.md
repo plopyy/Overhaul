@@ -2,6 +2,7 @@
 
 ## 2.4.1 (in progress)
 
+- Boss altars work again on a server: offering the ancient seeds (or any other boss offering) did nothing with background loading on, since the altar was copied before being linked to its network object. (2.4.1.2)
 - Chest and wardrobe windows always open scrolled to the top (they could open in the middle of their rows). (2.4.0.749)
 - Goblin camps (and the other outdoor dungeon sites: Hildir's fortress, Ashlands fortress, dvergr excavations...) appear again: they were left empty waiting for a door that doesn't exist. Camps already affected fill in when a player comes near. (2.4.0.747)
 - Progression tab: the remaining stutter is gone (the game language was looked up through every known culture about a hundred times per refresh; it is now set once when the game loads its translations). (2.4.0.707, 2.4.0.708)
