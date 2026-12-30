@@ -2,6 +2,7 @@
 
 ## 3.0.0 (in progress)
 
+- Boss altars work again on a server: offering the ancient seeds (or any other boss offering) did nothing with background loading on, since the altar was copied before being linked to its network object. (3.0.0.22)
 - New 3.0 line: the magic system (staffs, spells, grimoire window and stand, mage sets, eitr dishes and food eitr) and the class window, moved from 2.4.
 
 ## 2.4.0 (in progress)
